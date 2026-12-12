@@ -1,0 +1,101 @@
+{
+  "resource_type": {
+    "id": "publication-preprint"
+  },
+  "title": "List edge coloring of linear hypergraphs with an additive cube-root error",
+  "publication_date": "2026-12-12",
+  "version": "1.0.0",
+  "publisher": "Zenodo",
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "name": "Peng, Qian",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      },
+      "affiliations": []
+    },
+    {
+      "person_or_org": {
+        "type": "personal",
+        "name": "Wu, Peiwei",
+        "given_name": "Peiwei",
+        "family_name": "Wu",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0008-3096-1669"
+          }
+        ]
+      },
+      "affiliations": []
+    }
+  ],
+  "contributors": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "name": "Peng, Qian",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      },
+      "affiliations": [],
+      "role": {
+        "id": "contactperson"
+      }
+    }
+  ],
+  "description": "<p>Let H be a linear hypergraph on n vertices with minimum edge size at least two, and let G be the graph of its two-point edges. Put g = n<sup>1/3</sup>(log n)<sup>1000010</sup>. For all sufficiently large n, the list chromatic index of H is at most n + ⌈max{0, 100g − (n − Δ(G))/10}⌉. Hence lists of size n suffice whenever n − Δ(G) ≥ 1000g, including the case of minimum edge size at least three. A shorter matching argument gives the same interpolation with g = √n (log n)<sup>10</sup>.</p><p>The exact bound also holds for large n when all edge sizes are at most √n/2 and at most g vertices have graph degree greater than n − 1000g, or when an edge has size at least n − √n. Replacing one line of a projective plane of any order q ≥ 2 by a linear family on its points preserves the bound. More generally, for m &gt; n edges it suffices to find m − n pairs of disjoint edges with each edge in at most one pair.</p><p>The proof uses pair volume and the incidence matrix to color the largest edges. For the remaining edges of size at least three a random process equalizes the survival probabilities of vertex-color pairs. Tests outside the most frequent colors at each vertex control cuts in a flow whose allowed changes depend on the opposite endpoint’s degree deficit. Reserving whole colors reduces completion to a local matching estimate for regular triple systems. Long exchanges and centered degree corrections give simultaneous bounds on the missed weight of prescribed local sets. A related disjoint-choice theorem allows pairs repeated up to seven times per job.</p><p>Capacity at a full-degree vertex limits the size of a reserve. Partial colorings of complete graphs can force linearly many changes, and a coloring of affine lines over the field of three elements can prevent even fractional extension to an added star.</p>",
+  "subjects": [
+    {
+      "subject": "05C15"
+    },
+    {
+      "subject": "05C65"
+    },
+    {
+      "subject": "05D40"
+    },
+    {
+      "subject": "List edge coloring"
+    },
+    {
+      "subject": "Linear hypergraphs"
+    },
+    {
+      "subject": "Erdős–Faber–Lovász conjecture"
+    },
+    {
+      "subject": "Hypergraph matchings"
+    },
+    {
+      "subject": "Probabilistic combinatorics"
+    }
+  ],
+  "languages": [
+    {
+      "id": "eng"
+    }
+  ],
+  "rights": [
+    {
+      "id": "cc-by-4.0"
+    },
+    {
+      "id": "mit"
+    }
+  ]
+}

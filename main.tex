@@ -1,0 +1,2591 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{inkblue}{RGB}{24,60,100}
+\definecolor{inkgreen}{RGB}{18,86,77}
+\usepackage[colorlinks=true,linkcolor=inkblue,citecolor=inkgreen,urlcolor=inkblue,
+  bookmarksnumbered=true,pdfencoding=auto,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={List edge coloring of linear hypergraphs with an additive cube-root error},
+  pdfauthor={Qian Peng and Peiwei Wu}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\setlist{topsep=4pt,itemsep=3pt,parsep=0pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\title{List edge coloring of linear hypergraphs with an additive cube-root error}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(H\) be a linear hypergraph on \(n\) vertices with minimum edge size at least two, and let \(G\) consist of its edges of size two.
+Put \(g=n^{1/3}(\log n)^{1000010}\).
+For all sufficiently large \(n\), the list chromatic index of \(H\) is at most
+\[
+ n+\left\lceil\max\{0,\,100g-(n-\Delta(G))/10\}\right\rceil .
+\]
+In particular, lists of size \(n\) suffice whenever \(n-\Delta(G)\ge 1000g\), with no upper bound on the edge sizes.
+We color the larger edges while controlling the loss of individual colors across graph lists.
+A flow at each graph vertex redistributes the remaining choices according to the degree deficits at the opposite endpoints.
+Reserving whole colors then reduces completion to a matching that misses few jobs in each prescribed star of a regular triple system.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+A hypergraph is \emph{linear} if two distinct edges have at most one common vertex.
+An edge coloring is proper if intersecting edges have different colors.
+The list chromatic index \(\chi'_\ell(H)\) is the least integer \(k\) such that every assignment of lists \(L_f\) of at least \(k\) colors to the edges \(f\) admits a proper coloring with the color of \(f\) in \(L_f\).
+Throughout the paper every edge has at least two vertices. All logarithms are natural.
+
+The Erd\H{o}s--Faber--Lov\'asz conjecture asks for a proper edge coloring of every linear hypergraph on \(n\) vertices with \(n\) colors \cite{Erdos}.
+For the ordinary chromatic index Kahn \cite{Kahn92} proved the bound \(\chi'(H)\le n+o(n)\).
+Combining his argument with his subsequent bounded-rank list edge-coloring theorem \cite{Kahn96} yields the asymptotic list bound \(\chi'_\ell(H)\le n+o(n)\) (see Kang, Kelly, K\"uhn, Methuku and Osthus \cite{KKKMO-survey}).
+Kang, Kelly, K\"uhn, Methuku and Osthus \cite{KKKMO} proved the ordinary conjecture for all sufficiently large \(n\).
+
+For lists the question is whether the same bound holds when the sets of names on different edges are arbitrary \cite{Faber}.
+Faber and Harris \cite{FH} proved that for fixed \(i\ge 3\) and \(\varepsilon>0\), an upper bound of
+\((1+\varepsilon)n/(i-1)\) holds when the edge sizes lie between \(i\) and \(C_{i,\varepsilon}\sqrt n\), for a suitable positive constant \(C_{i,\varepsilon}\).
+For every fixed \(\varepsilon>0\) and sufficiently large \(n\), Kang, Kelly, K\"uhn, Methuku and Osthus \cite[Theorem~1.3]{KKKMO-plms} proved that \(\Delta(H)\le (1-\varepsilon)n\) implies \(\chi'_\ell(H)\le n\); since linearity gives \(2d_H(v)\le n-1+d_G(v)\), this already settles exact list coloring when every edge has size at least three or when \(\Delta(G)\le (1-\varepsilon)n\).
+In a lecture \cite{Kang-icbs}, Kang also recorded an upper bound of the form \(\chi'_\ell(H)\le n+n^{1/2+o(1)}\) associated with the methods of \cite{KKKMO}.
+The upper size restriction matters for the stronger Faber--Harris estimate: in a projective plane all lines meet, and identical lists of size one less than the number of lines cannot suffice.
+A second constraint arises at a vertex incident with almost \(n\) edges of size two. The following bound passes below the square-root scale to an additive cube-root error and quantifies the effect of the graph degree deficit separately from the ranks of the larger edges.
+
+\begin{theorem}[Interpolating list bound]\label{thm:main}
+For all sufficiently large integers \(n\), let \(H\) be an \(n\)-vertex linear hypergraph and let \(G\) be the graph on \(V(H)\) formed by its edges of size two. Put
+\[
+ g=n^{1/3}(\log n)^{1000010}.
+\]
+Then
+\begin{equation}\tag{A0}\label{eq:A0}
+ \chi'_\ell(H)\le
+ n+\left\lceil\max\left\{0,\,100g-\frac{n-\Delta(G)}{10}\right\}\right\rceil .
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:exact}
+Under the hypotheses of Theorem~\ref{thm:main},
+\[
+ \chi'_\ell(H)\le n+\left\lceil100n^{1/3}(\log n)^{1000010}\right\rceil .
+\]
+If \(n-\Delta(G)\ge1000g\), then \(\chi'_\ell(H)\le n\), strengthening the fixed linear-deficit threshold of \cite[Theorem~1.3]{KKKMO-plms} to a sublinear cube-root deficit and recovering in particular the case of minimum edge size at least three.
+\end{corollary}
+
+\begin{proof}
+The first inequality follows by dropping the degree deficit in \eqref{eq:A0}. In the second case the maximum in \eqref{eq:A0} is zero.
+For an empty graph we take \(\Delta(G)=0\), and \(1000g=o(n)\).
+\end{proof}
+
+The absolute threshold for \(n\) is unevaluated. The additive error is \(O(n^{1/3+\varepsilon})\) for each fixed \(\varepsilon>0\), in particular \(O(n^{2/5})\) and \(O(n^{3334/10000})\).
+We refer to the bound \(\chi'_\ell(H)\le n\) as the exact list Erd\H{o}s--Faber--Lov\'asz bound, or the list EFL bound.
+
+\begin{theorem}[Further exact cases]\label{thm:exact}
+Let \(H\) be a linear hypergraph on \(n\) vertices, with \(G\) and \(g\) as in Theorem~\ref{thm:main}.
+In each of the following cases \(\chi'_\ell(H)\le n\).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item\label{case:few} The integer \(n\) is sufficiently large, all edges have size at most \(\sqrt n/2\), and at most \(g\) vertices \(v\) satisfy \(d_G(v)>n-1000g\).
+\item\label{case:plane} The hypergraph is obtained from a projective plane of order \(q\ge2\) by replacing one line by any linear family on its \(q+1\) points. Here \(n=q^2+q+1\).
+\item\label{case:large} The integer \(n\) is sufficiently large and some edge has size at least \(n-\sqrt n\).
+\end{enumerate}
+\end{theorem}
+
+We shall sometimes call an edge to be colored a \emph{job}. A pair of jobs can share a color if its edges are disjoint and the name occurs on both lists.
+Even in the absence of common names the following criterion (see Erd\H{o}s, Rubin and Taylor~\cite{ERT} and \cite[Observation~5.2]{KKKMO-plms}) is useful; we include its short self-contained proof in Section~\ref{sec:G.1} for completeness.
+
+\begin{proposition}[Disjoint pairs \cite{ERT,KKKMO-plms}]\label{prop:pairs}
+Let a hypergraph on \(n\) vertices have \(m\) edges. Lists of size \(n\) suffice if \(m\le n\), or if \(m>n\) and there are \(m-n\) pairs of disjoint edges with no edge in two pairs.
+\end{proposition}
+
+There is a shorter independent proof at the square-root scale (matching the exponent noted in~\cite{Kang-icbs}) with the same explicit interpolation in the graph degree deficit.
+
+\begin{theorem}[Square-root bound]\label{thm:short}
+For all sufficiently large \(n\), with \(H\) and \(G\) as in Theorem~\ref{thm:main}, put \(g_2=\sqrt n(\log n)^{10}\). Then
+\[
+ \chi'_\ell(H)\le
+ n+\left\lceil\max\left\{0,\,100g_2-\frac{n-\Delta(G)}{10}\right\}\right\rceil .
+\]
+\end{theorem}
+
+\subsection*{Proof overview}
+
+Consider a star on a new vertex and the \(3^d\) points of an affine space over \(\mathbb F_3\).
+Put a triple on each affine line.
+A proper coloring of the triples by direction removes exactly the same \((3^d-1)/2\) colors at every leaf.
+With common lists of size \(3^d+1\), each spoke still has one more choice than the average of its endpoint degrees in the star.
+Yet the center has too few available names even for a fractional assignment.
+Example~\ref{ex:affine} gives the calculation.
+Thus a reduction to the graph problem has to keep information about \emph{which} colors disappear together.
+
+We first separate the edges of growing size. Peeling leaves a family whose pair volume is concentrated near its minimum edge size.
+Below the square-root scale, nonadjacent pairs in the neighborhoods of its intersection graph provide slack.
+Near the square-root scale, the rank of the incidence matrix forces the disjoint pairs needed for Proposition~\ref{prop:pairs}.
+For the remaining bounded sizes at least three, auxiliary singleton choices equalize the survival probabilities of vertex-color pairs, which we call \emph{slots}.
+
+At a graph vertex \(v\) the lists on \(vu\), \(u\in N_G(v)\), are rows and colors are columns.
+We test the losses on these lists, on the palette \(P_v\) of the \(k\) most frequent names, and on each difference \(L_{vu}\setminus P_v\).
+When a flow cut contains nearly \(k\) colors, its complement in a row may be very small.
+The tests outside \(P_v\) measure the error on the scale of this complement.
+A second use of the tests, through inner products of rows, controls all cuts at once.
+The change \(\Delta_{v,u}\) made in row \(vu\) is proportional in size to the slack at \(u\).
+Consequently the changes made at all the neighbors of \(u\) fit within its own degree budget.
+
+After rounding, an occurrence of a color on a graph edge gives a triple consisting of the job and its two slots.
+We reserve whole color names before completing this system to a regular one.
+One auxiliary index for each star lets us apply the local estimate \eqref{eq:54} to its incident jobs.
+A bound on the total number missed would allow the misses to concentrate in one star.
+Local control permits a greedy completion from the reserve.
+
+The short argument stops a random matching process when the surviving fraction is about \(D^{-1/2}\), up to logarithms, for a regular system of degree \(D\).
+To reach \(D^{-2/3}\) we use the staged long exchanges of Wu and Peng \cite{WP}.
+A path of \(t\) matching triples can be replaced by \(2t+1\) triples.
+Correcting degrees along the incidence directions and tracking the weights of partially prescribed paths allow \(t\) to grow.
+The resulting local error is of order \(D^{1/3}\) up to logarithms.
+The use of actual color names enters twice, in the palette tests and in the common reserve.
+For the related correspondence-coloring problem on nearly disjoint graphs and linear hypergraphs see Peng and Wu \cite{PW}.
+
+Sections~\ref{sec:B} and~\ref{sec:C} construct the forbidden sets. Section~\ref{sec:D} proves the flow inequalities, and Section~\ref{sec:E} completes the proof of Theorem~\ref{thm:main}.
+Section~\ref{sec:F} gives the shorter matching argument.
+Section~\ref{sec:G} proves Proposition~\ref{prop:pairs} and Theorem~\ref{thm:exact}.
+Section~\ref{sec:obstructions} examines the obstruction at full graph degree.
+Appendix~\ref{sec:appendix} gives the matching construction and the alternative argument for repeated entries.
+We also use the elementary product-space estimates \eqref{eq:1}--\eqref{eq:4} in Sections~\ref{sec:B} and~\ref{sec:C}.
+
+\section{Setup and the pair budget}\label{sec:A}
+
+Write \(G\) for the graph of two-point edges of \(H\). In proving Theorem~\ref{thm:main} and its universal bound we may take \(k\) to be either the integer in \eqref{eq:A0} or
+\[
+  k=n+\lceil100n^{1/3}(\log n)^{1000010}\rceil.
+\]
+In both cases \(n\le k\le n+o(n)\). Sections~\ref{sec:B}--\ref{sec:D} work for every \(k\ge n\) with \(k/n\to1\).
+
+Only equality of color names matters. Trim to \(k\) colors, so even the union of the lists has polynomial size.
+Indeed, every pair of vertices occurs in at most one edge, so there are at most \(\binom n2\) lists.
+Write \(L_{vu}\) for the list on the graph edge \(vu\).
+Use the quantities
+\[
+  \begin{gathered}
+   d_v=d_G(v),\qquad a_v=n-d_v,\qquad x_v=a_v/n,\\
+   A=\sum_v x_v,\qquad h=n^{1/3}(\log n)^2.
+  \end{gathered}
+\]
+In particular \(A\le n\). The sets \(f-\{v\}\) on edges through \(v\) are disjoint. Thus
+\begin{equation}\tag{A1}\label{eq:A1}
+  \sum_{f\ni v,\ |f|\ge3}(|f|-1)\le a_v-1,\qquad
+   \sum_{|f|\ge3}|f|(|f|-1)\le n A.
+\end{equation}
+The latter bound also explains why it is useful to distinguish many vertices with a little slack from a few with a lot.
+
+At the center of a star, all leaves can forbid the same set of nearly half the colors after a legal coloring of the triples.
+Counts of the forbidden names at individual leaves do not detect this obstruction.
+We therefore keep track of individual names and of the parts of different lists outside a common set of frequent colors.
+Each flow at \(v\) will change the mass of an entry on \(vu\) by at most a small multiple of \(x_u\), leaving room at \(u\) for the changes made by its neighbors together.
+
+For every \(v\), call \(a_v\) its graph degree deficit and \(x_v\) its normalized deficit. These quantities always refer to \(G\), even when some larger edges have already been colored.
+
+We use fixed small constants in the following order. Put
+\[
+  \xi=10^{-40},\qquad \delta=10^{-60},\qquad \omega=10^{-80}.
+\]
+All implicit constants can depend on these and on the absolute constants subsequently fixed.
+For example \(M=10^{60}\) and \(K_0=2^{120M}\) meet the requirements on those integers in Section~\ref{sec:B}.
+The latter choice uses \(e<3\) and \(2^{60}>4\cdot 10^5\,3^{20}\).
+We take \(n\) large after fixing all of them.
+Terms \(O(h)\) below have fixed constants, even when they absorb an arbitrarily large fixed multiple of a power of \(\log n\).
+No factor depending on \(n\) is hidden in such a constant.
+
+For each \(v\) take \(P_v\) to consist of the \(k\) most frequent colors in the graph lists \(L_{vu}\), \(u\in N_G(v)\), adding unused names if needed and breaking ties arbitrarily. Write
+\[
+  T_{vu}=L_{vu}\setminus P_v.
+\]
+The tests on sets of colors will use the fixed family consisting of the graph lists, the \(P_v\), and the \(T_{vu}\).
+All families of tests below have polynomial size.
+The degree of the polynomial can be arbitrarily large but fixed.
+
+\section{Coloring the growing ranks}\label{sec:B}
+
+We will fix a sufficiently large constant integer \(B\). Call edges of size at least \(B\) large.
+Write \(B^0_v\) for the colors assigned to large edges through \(v\).
+The goal is the following simultaneous choice.
+
+\begin{proposition}\label{prop:growing}
+There is a proper list coloring of the large edges with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item \(|B^0_v|\le a_v/(B-1)\). For each edge \(f\) of size from 3 to \(B-1\), at least \(c n\) of its listed colors remain, for an absolute \(c>0\) specified below.
+\item The large incidences can be split into ordinary and exceptional incidences. The total number of exceptional incidences is \(O(nh)\). Each color occurs on at most \(\omega A+O(h)\) ordinary incidences. An incidence means a pair consisting of the edge and one vertex on it.
+\item For every \(v\),
+\begin{equation}\tag{B1}\label{eq:B1}
+  \sum_{u\in N_G(v)} |T_{vu}\cap B^0_u|
+      \le \omega\sum_{u\in N_G(v)} x_u |T_{vu}|+O(nh).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+We first establish a list-coloring lemma for intersection graphs. We then find an order for the large edges and analyze the portion left when the ordering procedure stops.
+The proof of Proposition~\ref{prop:growing} concludes in Section~\ref{sec:B.5}.
+
+\subsection{A neighborhood estimate for list coloring}\label{sec:B.1}
+
+\begin{lemma}[Neighborhood savings]\label{lem:neighborhood}
+Let a finite graph of polynomial order have maximum degree at most \((1+\rho z)n\), lists of sizes between \((1-\rho z)n\) and \(2n\), and \(0<z\le1\), \(z\ge n^{-1/6}\).
+Suppose that each vertex of degree at least \((1-2\rho z)n\) has at least \(z n^2/4\) unordered nonadjacent pairs in its neighborhood.
+Take \(\rho=10^{-10}\).
+There is a partial proper list coloring after which all remaining vertices have at least their remaining degree plus \(\rho zn\) available colors.
+\end{lemma}
+
+\begin{proof}
+First trim all lists to at most \(n\). Each vertex independently proposes a uniformly chosen listed color with probability \(1/32\), otherwise nothing.
+Accept only proposals with no neighbor proposing the same color.
+For a given vertex count once each color for which either a neighbor was accepted with that color outside its list, or two neighbors were accepted with that color.
+This count \(F\) is a lower bound for the saving in degree minus deleted list size.
+For each nonadjacent neighbor pair, if either list has at least \(n/8\) names outside the vertex list, use such outside proposals.
+For the other pairs, the two lists each have at least \((7/8-\rho)n\) names inside.
+Their common part has size at least \(n/2\).
+
+If at least \(zn^2/8\) pairs are of the first kind, there are at least \(zn/16\) distinct witnessing neighbors.
+Count for each the event it proposes an outside color and no other neighbor of the vertex or of the proposer proposes it.
+Given that proposal the latter restriction has probability at least \(1/2\), by the union bound on at most \(4n\) trials.
+Such witnesses count distinct colors.
+Otherwise use at least \(zn^2/8\) pairs of the second kind.
+Require a common proposal inside the list and no other proposal of that color on the neighborhood or the neighborhoods of the pair.
+The conditional restriction again has probability at least \(1/2\), using at most \(6n\) trials.
+Distinct successful pairs count distinct colors.
+In the first case the lower bound is \((zn/16)(1/32)(1/8)(1/2)\), and in the second it is \((zn^2/8)(1/32)^2(n/2)n^{-2}(1/2)\).
+These estimates give \(\mathbb E F\ge 10^{-6}zn\) in both cases.
+
+One trial can change the count by at most two. At a successful color designate one or two accepted witnesses.
+Losing this color requires changing their own trials or introducing a blocker at one of them.
+The sum of the conditional probabilities over replacements is at most four per successful color.
+Thus \(V_+(F)\le 8F\) in the notation of the appendix.
+Estimate \eqref{eq:3} there with \(B=8\) and a union bound give \(F\ge 5\cdot10^{-7}zn\) at every such vertex with probability tending to one.
+The initial list size minus the degree is at least \(-2\rho zn\), so the saving gives the asserted margin.
+For vertices below the degree threshold no saving is required.
+\end{proof}
+
+We can finish greedily in any fixed order. The initial proposals and the finishing choices (uniform among currently allowed colors) will both be counted in upper bounds for color use.
+
+\subsection{Peeling and the structure of a remaining core}\label{sec:B.2}
+
+Take \(K_0\) very large and \(B=M K_0\), with integer \(M\) fixed first. The order of these choices matters.
+All requirements on \(M\) below are independent of \(K_0\).
+Repeatedly remove a large edge of size \(s\) with at most \(n-K_0 n/s\) neighbors among the other edges still present.
+Use the reverse order for coloring them after the remaining family \(\mathcal D\).
+Each such step allows a uniform choice with probability at most \(s/(K_0 n)\) per color.
+The intersection graph used here and below joins intersecting edges.
+
+Suppose \(\mathcal D\ne\varnothing\). Let \(r\) be its minimum size and \(e\) a minimum edge.
+For \(y\) a ground vertex put
+\[
+  b_y=1-(r-1)d_{\mathcal D}(y)/n\in[0,1].
+\]
+The number of neighbors of an edge \(f\) of size \(s\) is \(\sum_{y\in f}d_{\mathcal D}(y)-s\).
+Consequently
+\begin{equation}\tag{B2}\label{eq:B2}
+  \begin{aligned}
+   r(r-1)&<n+K_0 n(r-1)/r,\\
+   \sum_{y\in f} b_y&<s-r+1+K_0(r-1)/s.
+  \end{aligned}
+\end{equation}
+In particular \(r=O(\sqrt n)\). Write \(\mathcal N\) for the neighbors of \(e\). At vertices of \(e\), the excesses \(|f|-r\) of incident edges have sum at most \(n b_y\). Hence
+\[
+  |\mathcal N|> n-K_0n/r,\quad |\mathcal N|\le 2n,\qquad
+   \sum_{f\in\mathcal N}(|f|-r)\le (K_0+1)n.
+\]
+For \(y\notin e\), the number \(l_y\) of edges of \(\mathcal N\) containing \(y\) is at most \(r\) by linearity.
+Also \(\sum_{y\notin e}l_y\ge(r-1)|\mathcal N|\), so \(\sum_{y\notin e}(r-l_y)\le(K_0+1)n\).
+Sum \eqref{eq:B2} over \(\mathcal N\) and use this last inequality and \(b_y\le1\) to get
+\begin{equation}\tag{B3}\label{eq:B3}
+  \sum_y b_y\le 10(K_0+1)n/r,\qquad
+   \sum_{f\in\mathcal D}|f|(|f|-r)\le10(K_0+1)n^2/r.
+\end{equation}
+For the first bound the contribution on \(e\) is at most \(K_0+1\) by \eqref{eq:B2}. For the second, \eqref{eq:A1} gives \(\sum_{f\in\mathcal D:\,y\in f}(|f|-r)\le n b_y\) at each vertex.
+Sum over \(y\).
+In particular \(A\ge (1-10(K_0+1)/r)n\), by summing \((r-1)d_{\mathcal D}(y)\).
+
+\begin{lemma}[Sparse families]\label{lem:sparse}
+If a linear family with minimum size \(b\ge 3\) has minimum intersection degree at least \(p n\), \(0<p\le1\), its pair volume \(\sum_f |f|(|f|-1)\) is at least \(p^3 n^2/32\), for \(b\ge 8/p\).
+\end{lemma}
+
+\begin{proof}
+A minimum edge has at least \(pn/2\) neighbors of size at most \(4b/p\), since larger neighbors use more than \(2b/p\) other points at the point of intersection.
+Each of these neighbors has at least \(pn\) neighbors.
+To count the latter incidences away from the minimum edge, at most \(n/(b-1)\le pn/2\) per neighbor are lost.
+Each outside point is on at most \(b\) neighbors of the minimum edge.
+Thus \(b\sum_y d(y)\ge p^2 n^2/4\), which suffices on multiplying by \((b-1)/b\).
+\end{proof}
+
+The argument applies to every nonempty subfamily with the same lower size bound. A volume below the stated threshold therefore gives a greedy order with fewer than \(pn\) preceding neighbors per edge.
+
+\subsection{Coloring the core}\label{sec:B.3}
+
+First suppose \(r<\sqrt n-n^{1/3}\). Put \(z=1-r/\sqrt n\), so \(z>n^{-1/6}\). Use a main interval
+\[
+  r\le s\le (1+\rho z/10)r.
+\]
+The family above the interval has pair volume at most \(200(K_0+1)n^2/(\rho r z)\) by \eqref{eq:B3}.
+If \(z\ge 1/2\), choose \(p=\rho/100\) and take \(M\) so large that this volume is below \(p^3 n^2/32\), with \(B\ge8/p\).
+Lemma~\ref{lem:sparse} gives an order of degree below \(pn\).
+If \(z<1/2\), the number above the interval is \(O_{K_0,\rho}(\sqrt n/z)=o(zn)\) by the same volume bound and \(r>\sqrt n/2\).
+In either case there is an order of degree at most \(\rho zn/20\).
+
+Reserve a set of color names meeting every core list in between \(\rho zn/8\) and \(\rho zn/2\) names.
+This follows by sampling each color independently at rate \(\rho z/4\), using \(k/n\to1\) and the exponential moment calculation in \eqref{eq:4} of the appendix (for the upper bound use exponent \(\log 2\)).
+Fix such a set.
+Color the upper family from this set, choosing uniformly among remaining colors.
+Use only names outside it on the main interval.
+Its maximum intersection degree is at most
+\((1+\rho z/10)rn/(r-1)\le(1+\rho z)n\).
+Here \(1/(r-1)\ll \rho z\) by taking \(M\) large for \(z\ge1/2\), and by \(r>\sqrt n/2\) otherwise.
+
+For a main edge \(f\), each neighbor \(g\) meets at most
+\[
+  n/(r-1)+(|g|-1)(|f|-1)
+\]
+other neighbors of \(f\). Use the common point and then pairs of other points. This is at most \((1-0.9z)n\), since \((1+\rho z/10)^2(1-z)^2\le1-0.99z\) and \(1/(r-1)\le 0.01z\).
+Every neighborhood of size at least \((1-2\rho z)n\) therefore has at least \(zn^2/4\) nonadjacent pairs.
+Apply Lemma~\ref{lem:neighborhood}.
+Per-color probabilities in the proposal, upper-family and finishing steps are at most \(C/(\rho zn)\) for an absolute \(C\), say 100.
+This is at most \(s/(K_0 n)\) for \(M\ge 400/\rho\) if \(z\ge1/2\), and for all sufficiently large \(n\) if \(z<1/2\).
+
+\subsection{A matching of disjoint pairs near the square-root threshold}\label{sec:B.4}
+
+Suppose \(r\ge\sqrt n-n^{1/3}\). Put \(m=|\mathcal D|\). By pair volume
+\(m\le n(n-1)/(r(r-1))\le n+O(n^{5/6})\). We will use only \(n\) names per list in this case. Arbitrary intersections between lists are allowed.
+
+\begin{lemma}\label{lem:corematching}
+If \(m=n+t>n\), the graph \(F\) on these \(m\) edges joining \emph{disjoint} ones has a matching of size \(t\).
+\end{lemma}
+
+\begin{proof}
+Since \(t=O(n^{5/6})\), we have \(2t\le m\) for large \(n\).
+Here is the matching criterion we need. For a graph on \(m\) vertices and \(2t\le m\), such a matching exists if for every vertex set \(U\)
+\begin{equation}\tag{B4}\label{eq:B4}
+  \sum_C \lfloor |C|/2\rfloor \ \ge\ t-|U|,
+\end{equation}
+where \(C\) runs over the components after removing \(U\). Indeed add \(m-2t\) universal vertices to get an even order graph.
+After a deletion leaving a universal vertex there is at most one component, and the odd component count is at most the deletion size by parity.
+For deletions including all added vertices the odd component bound is exactly \eqref{eq:B4}.
+A perfect matching now suffices.
+
+For completeness, in any even-order graph the bound of at most \(|S|\) odd components after each deletion \(S\) guarantees a perfect matching.
+Otherwise add edges to a maximal counterexample without a perfect matching.
+Addition preserves the bound.
+Take the universal vertices as \(S\).
+If every remaining component is a clique, match the odd cliques to distinct vertices of \(S\) and pair the rest internally, a contradiction.
+Otherwise some three vertices \(x,y,z\) outside \(S\) form an induced path in this order.
+Choose \(w\) nonadjacent to \(y\).
+Adding either \(xz\) or \(yw\) gives a perfect matching using the new edge.
+Their union consists of alternating even cycles with doubled common edges allowed.
+If the two new edges lie in different cycles take on each a matching avoiding the new edge.
+On a common cycle, removing the two edges leaves two even-length paths, each having one endpoint in \(\{x,z\}\) and one in \(\{y,w\}\).
+Match \(y\) to the endpoint in \(\{x,z\}\) of the other path and pair the remaining vertices along each path.
+Both cases give an old perfect matching.
+
+Suppose the conclusion of Lemma~\ref{lem:corematching} fails. The endpoints of a maximal matching form a vertex cover with fewer than \(2t\) vertices, so \(F\) has at most \(2tm=o(n^2)\) edges.
+For any \(U\), let \(N\) be the ground-point by remaining-edge zero-one incidence matrix.
+By linearity
+\begin{equation}\tag{B5}\label{eq:B5}
+  N^T N-\mathbf{1}\mathbf{1}^T=
+      \operatorname{diag}(|f|-1)-\operatorname{Adj}(F-U).
+\end{equation}
+The positive index (number of positive eigenvalues) is at most \(n\), by testing on the kernel of \(N\).
+In a component of size \(b\) with \(e_C\) graph edges, the nonpositive index is at most \(2e_C/(r-1)^2\).
+Indeed on its nonpositive spectral subspace the adjacency quadratic form is at least \((r-1)\) times squared norm.
+On each vector of an orthonormal basis of this subspace the squared norm of its adjacency image is at least \((r-1)^2\).
+Sum and use the squared Frobenius norm \(2e_C\).
+For \(b\le n/4\), \(b(b-1)/(r-1)^2\le (b-1)/2\) eventually.
+For \(b>n/4\) use \(2e_C/(r-1)^2=o(n)\).
+Thus the nonpositive index in each component is at most \(\lfloor b/2\rfloor\).
+Summing shows that the left side of \eqref{eq:B4} is at least \(m-|U|-n=t-|U|\), a contradiction.
+\end{proof}
+
+Use these \(t\) pairs if \(m>n\), and no pairs otherwise. The remaining jobs are singletons.
+There are at most \(n\) groups.
+Give any pair having a common available color that color on both jobs, permanently deleting the name on other groups.
+Repeat until no such pair remains.
+Process singleton groups next, always with fresh names.
+For as long as fewer than \(\lfloor n-n^{5/6}\rfloor\) names have been assigned, use uniform choices on singletons.
+These choices obey the per-color upper bound \(s/(K_0 n)\) for size \(s\ge r\) and sufficiently large \(n\).
+Finish other singletons with arbitrary fresh choices.
+If \(l\) pairs remain, all their lists have at least \(l\) names and within each pair the residual lists are disjoint.
+Every subfamily has at least its own size in the union, since any subfamily with more than \(l\) jobs contains a pair.
+Hence assign distinct representatives by the unit-capacity flow argument in Sections~\ref{sec:D.1} and~\ref{sec:G.1}.
+
+Call all choices here except the uniformly colored singletons terminal. There are \(O(n^{5/6})\) terminal jobs.
+If there are any, \(m\ge n-O(n^{5/6})\), and putting \(r_0=\sqrt n-n^{1/3}\) gives
+\[
+  \sum_{f\in\mathcal D} (|f|-r_0)
+   \le \frac{n(n-1)-m r_0(r_0-1)}{2r_0-1}=O(n^{4/3}).
+\]
+Terminal jobs therefore have \(O(n^{4/3})\) incidences in total. Any name is used on at most two core edges.
+In particular the terminal incidences on edges of size at most \(A/(\log n)^2\) contribute at most \(2A/(\log n)^2\) per color.
+Through any one vertex there are just \(O(\sqrt n)\) core edges by linearity.
+These facts will handle the deterministic choices.
+
+\subsection{Simultaneous estimates for this coloring}\label{sec:B.5}
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:growing}]
+Fix such an \(M\), and put \(c=\exp(-20M)/4\). Choose \(K_0\) so large that
+\[
+  1/K_0\le\omega/10^4,\qquad
+    1/(B-1)\le\omega,\qquad
+    1/(\sqrt B\,c)\le 10^{-5}.
+\]
+Increasing \(K_0\) further is harmless. Each edge has at most two trials with conditional probability at most \(s/(K_0 n)\) per color, apart from the terminal choices.
+This accounts for raw proposals even when rejected.
+Use fixed schedules with null trials, and stop making choices if the neighborhood experiment in Section~\ref{sec:B.1} fails, so no conditioning on future success enters the estimates.
+
+We record the elementary tail calculation used here. For adapted choices with conditional probabilities of hits at most \(p_i\), weights \(0\le w_i\le H\) and \(\sum_i p_i w_i\le m\) deterministically, the probability of total weight at least \(t\) is at most \(\exp((m-t\log 2)/H)\).
+Indeed \(2^{w_i/H}-1\le w_i/H\) by convexity.
+Multiply the conditional moment bounds for \(2^{w_i/H}\) on a hit, subtracting \(p_iw_i/H\) in the exponent at each step.
+This works also with predictable bounds.
+
+Declare incidences on edges of size \(s>A/(\log n)^2\) exceptional. Their number is \(O(n(\log n)^2)\) by \eqref{eq:A1}, also when the cutoff is below two.
+For each color the other nonterminal trials have total weighted prediction at most \(4A/K_0\), using weights \(s\) and \eqref{eq:A1}.
+Their maximum weight is \(A/(\log n)^2\).
+The tail calculation bounds their total by \(\omega A/2\) except with superpolynomially small probability.
+For each \(u\) and fixed test set \(T_{vu}\), the prediction for hits at \(u\) is at most \(4x_u|T_{vu}|/K_0\).
+Thus at most \(\omega x_u |T_{vu}|+O((\log n)^2)\) hits occur simultaneously, excluding terminal trials.
+This proves the two asserted aggregate bounds, including the terminal contribution.
+The size estimate on \(B^0_u\) is deterministic.
+
+For a fixed smaller edge \(f\) keep track of the number of its listed colors avoiding all nonterminal trials on incident edges, including unsuccessful proposals.
+On a relevant trial the conditional expectation of the new count is at least the old count times \(1-s/(K_0 n)\).
+The product of these deterministic factors is at least \(\exp(-8M)\) by \eqref{eq:A1}, since their total subtracted mass is at most \(4B/K_0\) and each subtraction is at most \(1/2\).
+
+Divide the running count by the running product. The resulting submartingale has nonnegative predictable drift.
+Its \emph{centered} increments are bounded by \(\exp(8M)\), as only a zero-one loss is random.
+Use these centered increments for the lower tail.
+There are at most \(2Bn\) relevant trials.
+For centered differences bounded by \(L\), conditional convexity of the exponential between \(\pm L\) gives moment generating function at most \(\cosh(tL)\le\exp(t^2L^2/2)\).
+Multiplication and optimization give lower-tail probability at most \(\exp(-b^2/(2mL^2))\) at deviation \(b\) in \(m\) steps.
+Thus at least \(n\exp(-8M)/2\) colors survive except with probability exponentially small in \(n\).
+Terminal edges remove only \(O(B\sqrt n)\) colors at \(f\).
+This proves the claimed \(cn\) bound simultaneously.
+Throughout, success of the experiment in Section~\ref{sec:B.1} and of these tests has positive joint probability by the union bound.
+\end{proof}
+
+Fix such a large-edge coloring for the rest of the argument.
+
+\section{Coloring the remaining edges of size at least three}\label{sec:C}
+
+We construct indicators \(J_{uc}\) on vertex-color slots and additional forbidden sets \(B_u\supseteq B^0_u\).
+The graph will be allowed to use \(c\) at \(u\) precisely when \(J_{uc}=1\) and \(c\notin B_u\).
+This convention may discard unused slots.
+The following proposition summarizes the estimates needed in the graph problem.
+
+\begin{proposition}[Availability after coloring the larger edges]\label{prop:slots}
+The coloring of Proposition~\ref{prop:growing} can be extended to all edges of size at least three with indicators \(J_{uc}\), sets \(B_u\) and numbers \(p_u\) as follows.
+Every slot with \(J_{uc}=1\) and \(c\notin B_u\) is unused.
+Constants in \(O(h)\) are uniform in all indices.
+\begin{equation}\tag{C1}\label{eq:C1}
+  \begin{aligned}
+   p_u&=1-\lambda x_u+O(h/n), & 0.54&\le\lambda\le0.55,\\
+   |B_u|&\le\delta a_u+O(h), & 0.44&\le p_u\le 1.
+  \end{aligned}
+\end{equation}
+The ordinary incidences contributing to \(B_u\) use any one color at most \(\delta A+O(h)\) times.
+The exceptional ones total \(O(nh)\).
+Equation~\eqref{eq:B1} holds for \(B_u\) with \(\delta\) in place of \(\omega\).
+
+For every fixed test set \(T\) from Section~\ref{sec:A} and every set \(I\) of one or two distinct vertices we require
+\begin{equation}\tag{C2}\label{eq:C2}
+  \left|\sum_{c\in T}\prod_{u\in I}J_{uc}-|T|\prod_{u\in I}p_u\right|
+      \le\delta |T|\sum_{u\in I}x_u+O(h).
+\end{equation}
+For every graph vertex \(v\), color \(c\), and \(y_u=1\) or \(y_u=x_u\), we require
+\begin{equation}\tag{C3}\label{eq:C3}
+  \left|\sum_{u\in N_G(v):\,c\in L_{vu}}
+      y_u(J_{uc}/p_u-1)\right|\le\delta A+O(h).
+\end{equation}
+\end{proposition}
+
+The following proof gives these tests even when some of the degrees are very small.
+
+\subsection{One independent layer and its concentration}\label{sec:C.1}
+
+\begin{lemma}[One layer]\label{lem:onelayer}
+Use sets of at most \(B+1\) indices with nonnegative weights \(w\), index sums at most 3 and sums at any two distinct indices at most \(C/n\) for a fixed \(C\).
+Take \(\theta=1/(100(B+1))\).
+Mark sets independently at rate \(2\theta w\), keeping isolated marks with a separate coin of probability \(1/(2P)\), where \(P\) is the probability of no other intersecting mark.
+Here \(P\ge1-6\theta(B+1)>1/2\).
+A retained set has probability exactly \(\theta w\).
+For a fixed bounded number of indices the probability of avoiding all retained sets equals the product of the individual survival probabilities up to \(O(1/n)\).
+\end{lemma}
+
+\begin{proof}
+A set hitting two of the indices costs \(O(1/n)\) by a union bound. In inclusion-exclusion for the remaining single hits, dropping tuples with an intersection or extra hit from the product costs \(O(1/n)\) by fixing the first hit and using the pair bound.
+For disjoint choices the joint probability divided by the product equals
+\(\prod_g(1-2\theta w_g)^{1-h_g}\) over other sets meeting \(h_g\ge1\) choices. Its logarithm is \(O(1/n)\) by summing over pairs of points in different choices. This proves the assertion for a bounded number depending on \(B\).
+\end{proof}
+
+Here and below expectations for a layer are conditional on the preceding history.
+
+\begin{lemma}[Concentration in one layer]\label{lem:layerconcentration}
+In the experiment of Lemma~\ref{lem:onelayer}, consider a sum \(F\) of products of survival flags, with deterministic coefficients bounded by a fixed constant, each index appearing in a bounded number of terms, each term of bounded size.
+Let \(U\) be the indices used in this sum and \(D_U=\sum_{y\in U}\sum_{f\ni y}w_f\).
+With probability \(1-n^{-b}\) or higher for any fixed \(b\), the deviation from the conditional mean is
+\begin{equation}\tag{C4}\label{eq:C4}
+  O_b(\sqrt{(D_U+\log n)\log n}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+A change of one mark can affect itself and at most \(B+1\) isolated neighbors on the side without it.
+Changing a coin affects at most one kept mark.
+For an index \(y\), the sum of the conditional replacement probabilities of changes at it is at most a constant times
+\[
+  \sum_{f\ni y}(w_f+Z_f)
+\]
+where \(Z_f\) indicates a raw mark. A new mark at \(y\) costs its marking probability. Each existing mark there can change by its own coin or mark, by insertion of a blocker of bounded total rate, or removal of its unique blocker.
+Thus the squared-change sum of \(F\) is bounded by a constant times \(D_U+\sum_f |f\cap U|Z_f\), since the number of changed terms per replacement is bounded.
+Apply \eqref{eq:4} and \eqref{eq:2} of the appendix with moment \(\lceil(b+10)\log n\rceil\), then Markov's inequality.
+This proves \eqref{eq:C4}.
+The estimate remains valid with sums over any fixed subfamily of an input family, conditional on the history selecting it.
+\end{proof}
+
+\subsection{Equalizing slot losses}\label{sec:C.2}
+
+For the jobs \(3\le|f|<B\), let \(L^0_f\) be their lists after the large-edge deletions, \(l_f=|L^0_f|\). We have
+\begin{equation}\tag{C5}\label{eq:C5}
+  \sum_{f\ni u} l_f^{-1}\le 0.51 x_u
+\end{equation}
+where the sum is over these jobs. Indeed, for \(|f|\le\sqrt B\) at most \(|f|n/(B-1)\) colors were lost, and there are at most \(a_u/2\) such jobs at \(u\).
+For larger jobs use \(l_f\ge cn\) and at most \(a_u/(\sqrt B-1)\) jobs.
+The choices in Section~\ref{sec:B.5} suffice.
+
+Fix \(q_i=(1-\theta)^i\), \(b_u=0.55x_u+(\log n)^3/n\), \(p_{iu}=1-(1-q_i)b_u\). Start with every job active and every slot live, including slots excluded by the large coloring.
+Use a constant number \(m\) of layers, chosen so that
+\[
+  q_m<\min(10^{-3},\,\omega c_*^2/(10^5 B)),\qquad
+      c_*=c(0.44)^B/4.
+\]
+Only this section uses these \(b_u,q_i\). In layer \(i<m\), each active job offers a set consisting of that job and its slots for each \(c\in L_f^0\) live at all its vertices.
+Give each offer weight reciprocal to the current number of offers at this job.
+At a live slot \((u,c)\), supplement by a singleton to make the weight sum exactly \(q_i b_u/p_{iu}\).
+The estimates just below justify nonnegative supplementation.
+The index sums are at most 3, and pair sums \(O(1/n)\) by linearity, uniqueness at a job and the lower bound on offer counts.
+Use Lemma~\ref{lem:onelayer}.
+Retained job sets assign the indicated colors and retire their jobs.
+Every touched slot dies permanently, even for a singleton.
+Active jobs thus have survival probability \(1-\theta\), and live slots survival probability \(p_{i+1,u}/p_{iu}\).
+
+Here are the details verifying the induction. Write \(J^i\) for the current slot indicators and \(I^i_f\) for activity.
+The following estimates hold at every layer input and at termination, with constants allowed to depend on the fixed layer count.
+\begin{equation}\tag{C6}\label{eq:C6}
+  \begin{aligned}
+   &\sum_{c\in L^0_f}\prod_{u\in f}J^i_{uc}
+     =l_f\prod_{u\in f}p_{iu}+O(\sqrt{n\log n}),\\
+   &\sum_{\substack{f\ni u\\ c\in L^0_f}} I^i_f
+      \frac{n}{l_f}\prod_{w\in f-\{u\}}(J^i_{wc}/p_{iw})\\
+   &\hspace{3em}=q_i\sum_{\substack{f\ni u\\ c\in L^0_f}} n/l_f
+      +O(\sqrt{(a_u+\log n)\log n}),\\
+   &\sum_{f\ni u} I^i_f=q_i\,|\{f:f\ni u\}|
+      +O(\sqrt{(a_u+\log n)\log n}).
+  \end{aligned}
+\end{equation}
+Products use distinct live indices at the layer input, and a product already zero stays zero.
+In the first identity the terms use disjoint indices as \(c\) varies.
+In the second identity, omitting \(u\) leaves disjoint sets of vertices for the different jobs by linearity.
+One may test even a dead slot at the omitted vertex.
+The third identity uses distinct jobs.
+For the step to \(i+1\) use new denominators in the tests, so the product estimate in Lemma~\ref{lem:onelayer} cancels the slot ratios in the second identity, and activity contributes \(1-\theta\).
+The first identity has the same multiplier for all colors and the third just the job multiplier.
+The total additive error in the means is \(O(1)\), and \eqref{eq:C4} gives the stated deviations since the index counts are \(O_B(n),O_B(a_u),O(a_u)\), respectively.
+At zero the formulas are exact.
+The first identity gives at least \(2c_* n\) offers even if tested at retired jobs.
+
+For supplementation, the actual job weight at a live slot is at most
+\[
+  \frac{1}{p_{iu}}\left(0.51q_i x_u+
+     O\left(\frac{\sqrt{(a_u+\log n)\log n}}{n}
+      + x_u\sqrt{\log n/n}\right)\right).
+\]
+Use the first two identities and \eqref{eq:C5}. Since \(q_i\ge q_m>0\) is fixed, \(C\sqrt{a_u\log n}\le0.01 q_m a_u+C'\log n\) for any fixed \(C\) and suitable \(C'\).
+The buffer in \(b_u\) now suffices.
+This verifies the construction on every successful history.
+
+The tests \eqref{eq:C2} and \eqref{eq:C3} propagate by the same calculation, with \(p_{iu}\) in place of \(p_u\).
+For \eqref{eq:C2} the total weight at the indices is \(O(|T|\sum_{u\in I}x_u+(\log n)^3)\), and for \eqref{eq:C3} it is \(O(A+(\log n)^3)\).
+Use the new reciprocal factors for \eqref{eq:C3}.
+In \eqref{eq:C2} the accumulated deviation is at most a fixed multiple of \(\sqrt{|T|\sum_{u\in I}x_u\log n}+(\log n)^3\).
+For \eqref{eq:C3} replace \(|T|\sum x_u\) by \(A\).
+The inequality \(C\sqrt{z\log n}\le\delta z+C'\log n\) yields the claimed tolerances.
+At each step take a union bound with \(b\) larger than the fixed polynomial count exponent plus ten.
+This is a successive choice of successful layers.
+Set \(J=J^m,\ p_u=p_{mu}\), so \(\lambda=0.55(1-q_m)\).
+
+\subsection{Finishing the fixed ranks}\label{sec:C.3}
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:slots}]
+At \(u\) at most \(q_m a_u+O(\log n)\) jobs remain by \eqref{eq:C6}. Color them greedily and uniformly among remaining choices using only their live offers.
+Each job loses at most \(B(q_m n+O(\log n))<c_* n\) offers in this step.
+Include these new forbidden colors in \(B_u\).
+They contribute at most \(q_m a_u+O(\log n)\) to its size.
+At each color the total incidence prediction is at most \((q_m A+O(\log n))/c_*\), with weights at most \(B\).
+For the sets \(T_{vu}\) the corresponding hit predictions at \(u\) are at most \((q_m x_u |T_{vu}|+O(\log n))/c_*\).
+The conditional exponential estimate of Section~\ref{sec:B.5} and a union bound give the stated bounds on the augmented forbidden sets, counting all these new incidences as ordinary.
+This proves \eqref{eq:C1}--\eqref{eq:C3} and all the required assertions on \(B_u\).
+The initial large coloring, the assigned jobs and this completion use disjoint slots whenever they meet.
+\end{proof}
+
+\section{Fractional choices for the graph}\label{sec:D}
+
+Write \(D_u=\{c:J_{uc}=1,\ c\notin B_u\}\), and on a graph edge \(vu\) give each color in \(L_{vu}\cap D_u\cap D_v\) the same positive weight so that the sum is exactly \(k\).
+Write \(W_u(c)\) for these weights at a fixed vertex \(v\), zero elsewhere, and sum them over sets by \(W_u(S)\). Put
+\[
+  U_u(c)=\mathbf{1}_{\{c\in L_{vu}\}}J_{uc}/p_u.
+\]
+Throughout this section, sums indexed by \(u\) are over \(N_G(v)\) unless specified. By \eqref{eq:C1}, \eqref{eq:C2} and the bounds on \(B\), the available count is \(kp_up_v\) up to \(4\delta k(x_u+x_v)+O(h)\).
+In particular \(W_u(c)\le6\), and on the available set
+\begin{equation}\tag{D1}\label{eq:D1}
+  W_u(c)=\frac{U_u(c)}{p_v}(1+e_u),\qquad
+      |e_u|\le 100\delta(x_u+x_v)+O(h/n).
+\end{equation}
+Here \(B_u\) is the forbidden set of Proposition~\ref{prop:slots}, and \(B\) denotes the fixed size threshold.
+
+\begin{proposition}[Redistribution at one vertex]\label{prop:flow}
+At every \(v\) there are signed changes \(\Delta_{v,u}(c)\), with \(\eta=1/100\), such that
+\begin{equation}\tag{D2}\label{eq:D2}
+  \begin{aligned}
+   &|\Delta_{v,u}(c)|\le\eta x_u W_u(c),\qquad \sum_c\Delta_{v,u}(c)=0,\\
+   &\sum_u (W_u(c)+\Delta_{v,u}(c))\le b,\qquad b=d_v+0.8a_v+C_0 h
+  \end{aligned}
+\end{equation}
+for one sufficiently large absolute \(C_0\).
+\end{proposition}
+
+We choose \(C_0\) to dominate the fixed \(O(h)\) errors in this section, independently of \(v\).
+The proof occupies the next three subsections.
+
+\subsection{Reduction to cuts}\label{sec:D.1}
+
+For \(0\le t\le\eta\) the upper bound in \eqref{eq:D1} and \eqref{eq:C3} give
+\begin{equation}\tag{D3}\label{eq:D3}
+  \sum_u (1-t x_u)W_u(c)
+   \le \frac{1}{p_v}
+      \left(d_v-t\sum_u x_u+\xi(A+a_v)+O(h)\right).
+\end{equation}
+Indeed the error in \eqref{eq:D1} sums to at most \(300\delta(A+a_v)+O(h)\) before division.
+Missing list incidences may be restored in the main term \(1-tx_u\ge0\).
+We have \(\sum_u x_u\ge A-a_v\) and
+\(d_v/p_v\le d_v+0.56a_v+O(h)\), since \(1-x_v\le1-0.55x_v\). Hence for \(a_v\ge 10^{-18}A\) or \(A\le h\) use zero changes. In the remaining case
+\begin{equation}\tag{D4}\label{eq:D4}
+  a_v<10^{-18}A,\quad A>h,\qquad d_v\ge 0.99n.
+\end{equation}
+
+For each row \(u\) consider the interval \([(1-\eta x_u)W_u(c),(1+\eta x_u)W_u(c)]\) at each color.
+There exist choices in these intervals with row sums \(k\) and column sums at most \(b\) if for every color set \(S\), \(s=|S|\),
+\begin{equation}\tag{D5}\label{eq:D5}
+  \sum_u\left(W_u(S)-\eta x_u\min\{W_u(S),W_u(S^c)\}\right)\le b s.
+\end{equation}
+To see this, subtract all lower bounds. Residual column capacities are nonnegative by \eqref{eq:D3} with \(t=\eta\).
+From a source supply each row its remaining demand, join it to columns with capacities the interval widths, and join columns to the sink with their residual capacities.
+For a specified source-side column set \(S\), minimizing over the side of each row charges the smaller of its remaining demand and the capacity to \(S^c\).
+Indeed the least mass forced into \(S\) by row \(u\), after restoring the lower bounds, is
+\[
+  \begin{aligned}
+   &\max\{(1-\eta x_u)W_u(S),\, k-(1+\eta x_u)W_u(S^c)\}\\
+   &\hspace{2em}=W_u(S)-\eta x_u\min\{W_u(S),W_u(S^c)\}.
+   \end{aligned}
+\]
+Thus requiring the cut to carry the full demand is exactly \eqref{eq:D5}. For completeness a maximum feasible flow exists by compactness.
+If the sink is reachable along arcs of positive residual capacity, including reverse flow arcs, augment along a simple path.
+Otherwise the reachable set gives a cut of capacity equal to that maximum.
+This proves sufficiency.
+
+Only colors in \(D_v\) appearing in a list need be in \(S\), as the others have zero weights.
+If \(s\ge k\) the claim follows from the row sums.
+If \(s\le k/20\), then \(W_u(S)\le6s\le k/2\) and \eqref{eq:D3} with \(t=\eta\) suffices.
+
+\subsection{The estimate on the complement of a large cut}\label{sec:D.2}
+
+Let \(k/20<s<k\) and write
+\[
+  T=k-s,\quad m_u=|S\setminus L_{vu}|,\quad M'=\sum_u m_u,\quad
+   R_u=|L_{vu}\setminus P_v|.
+\]
+Thus \(|L_{vu}\setminus S|=T+m_u\). Popularity of \(P_v\) gives
+\(\sum_u R_u\le d_v T+M'\), since one can enlarge \(S\) to \(k\) names. Counting \(S\setminus P_v\) in each list or its missing part gives \(d_v|S\setminus P_v|\le \sum_u R_u+M'\). Since \(|S\triangle P_v|=T+2|S\setminus P_v|\), it follows that
+\begin{equation}\tag{D6}\label{eq:D6}
+  \begin{aligned}
+   |S\triangle P_v|&\le 3T+4M'/d_v,\\
+   R_u&\le 4T+m_u+4M'/d_v,\\
+   \sum_u x_u R_u&\le4AT+5M'.
+  \end{aligned}
+\end{equation}
+For the last inequality use \(\sum_u x_u\le\min\{A,d_v\}\) and \(x_u\le1\). These bounds prevent a loss proportional to \(k\) when only \(T\) colors are in question.
+
+For \(y_u=1\) or \(x_u\), put \(Z_y=\sum_u y_u W_u(S^c)\).
+\begin{lemma}\label{lem:complement}
+For either choice of \(y\),
+\begin{equation}\tag{D7}\label{eq:D7}
+  Z_y\ \ge\ \sum_u y_u(T+m_u)
+      -10^{-12}(AT+M')-0.60a_v n-O(nh).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Here and below complements can be taken in the finite palette of all lists and added names.
+
+First replace \(W\) by \(U\). On \(P_v^c\), summing \eqref{eq:C2} for \(T_{vu}\) after division by \(p_u\) costs at most \(3\delta\sum x_u R_u+O(nh)\).
+To pass to \(S^c\) add or subtract the columns of the symmetric difference, using \eqref{eq:C3}.
+This costs at most \((3T+4M'/d_v)(\delta A+O(h))\) and hence at most \(10\delta(AT+M')+O(nh)\).
+This estimates the absolute difference for \(U\) from the main term of \eqref{eq:D7}.
+
+Next remove the forbidden entries at \(u\). On \(P_v^c\) this costs at most \(3\delta\sum x_u R_u+O(nh)\) by \eqref{eq:B1} for the augmented sets.
+On \(P_v\setminus S\) use the ordinary incidence bound times \(3|P_v\setminus S|\), and \(O(nh)\) for all exceptional incidences.
+
+Now remove entries forbidden at \(v\). Over \(P_v\) the number of such names is at most \(0.56a_v+O(h)\) by \eqref{eq:C1}, \eqref{eq:C2} and \(k/n\to1\).
+Each column of \(U\) has total at most \(d_v+\delta A+O(h)\) by \eqref{eq:C3}, so this costs at most \(0.58a_v n+O(nh)\).
+Outside \(P_v\), deletions by \(J_v\) cost at most \(3x_v\sum R_u+O(nh)\) by the single-vertex test on \(T_{vu}\).
+Deletions by \(B_v\) cost at most \(3d_v(\delta a_v+O(h))\).
+In particular the former cost is at most \(3(a_vT+x_v M')+O(nh)\).
+
+Finally the factor \(1/p_v\ge1\) can be dropped for a lower bound. The remaining relative error from \eqref{eq:D1} costs at most
+\[
+  \begin{aligned}
+   &300\delta\sum_u(x_u+x_v)(T+m_u)+O(nh)\\
+   &\hspace{3em}\le600\delta(AT+M'+a_v T)+O(nh).
+  \end{aligned}
+\]
+All costs are bounded by the errors in \eqref{eq:D7}, using \(a_v<10^{-18} A\). This proves \eqref{eq:D7}.
+\end{proof}
+
+In particular, for \(y=1\),
+\begin{equation}\tag{D8}\label{eq:D8}
+  \sum_u W_u(S)\le d_v s-M'+10^{-12}(AT+M')
+      +0.60a_v n+O(nh).
+\end{equation}
+If \(s\ge 0.9k\), the \(a_v n\) term is covered by \(0.8a_v s\). Otherwise \(T>0.1k\), and that term is at most \(6\cdot 10^{-18}AT\).
+The \(O(nh)\) term is covered by increasing \(C_0\) because \(s>k/20\).
+Thus \eqref{eq:D5} follows immediately if \(M'\ge 10^{-8}AT\).
+The other case requires a positive lower bound on the adjustment allowed by the intervals.
+
+\subsection{Availability on many rows of the cut}\label{sec:D.3}
+
+Assume \(M'<10^{-8}AT\). Call a row bad if \(W_u(S)< k/100\).
+
+\begin{lemma}\label{lem:bad}
+The bad rows satisfy
+\begin{equation}\tag{D9}\label{eq:D9}
+  \sum_{\mathrm{bad}}x_u\le 0.001 A.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Here is a verification uniform in the cut. Rows with \(m_u>k/1000\) contribute at most \(1000 M'/k\le 10^{-5}A\).
+Fix a list \(L_0\) of one of the neighbors with \(m_u\le M'/d_v\) and put \(S_0=S\cap L_0\).
+We have \(|S_0|\ge s-M'/d_v\ge 0.049 k\).
+On each remaining bad row, the number of surviving \(J_{uc}\) on \(S_0\) is at most
+\[
+  k/100 + k/1000+ |B_u| \le 0.012 k.
+\]
+Indeed \(S\subseteq D_v\) and each positive normalized weight is at least one. Since \(p_u\ge0.44\), the vector \(g_u=(J_{uc}-p_u:c\in L_0)\) has inner product at most \(-0.009 k\) with the indicator of \(S_0\).
+Distinct such vectors have inner product of absolute value at most \(10^{-12}k\), by the single and double tests \eqref{eq:C2} on \(L_0\), for sufficiently large \(n\).
+Each has squared norm at most \(k\).
+If there are \(l\) such rows, Cauchy--Schwarz on their sum gives
+\[
+  (0.009l)^2\le l+10^{-12}l^2.
+\]
+Thus \(l\) is absolutely bounded and its contribution is \(o(A)\) by \eqref{eq:D4}. The argument used no test on an adaptively chosen subset of a list.
+This proves \eqref{eq:D9}.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:flow}]
+The bad rows contribute at most \(6(0.001 AT+M')\) to \(Z_x\), by \(W_u(S^c)\le6(T+m_u)\). On each other row the minimum in \eqref{eq:D5} is at least \(W_u(S^c)/100\), since \(W_u(S)\ge k/100\) and \(W_u(S^c)\le k\).
+By \eqref{eq:D7} and \(\sum x_u\ge A-a_v\), the subtraction in \eqref{eq:D5} is therefore at least
+\[
+  \frac{\eta}{100}\bigl(0.99 AT-0.60a_v n-O(nh)\bigr).
+\]
+This and \eqref{eq:D8} prove \eqref{eq:D5}, since even \(0.61a_v n\) is absorbed for \(s\ge0.9k\), and otherwise \(a_v n\le 10^{-17} AT\).
+This completes \eqref{eq:D2}.
+\end{proof}
+
+\subsection{Combining the endpoint changes}\label{sec:D.4}
+
+For each graph job \(vu\) use the initial weight plus \emph{both} changes, namely
+\[
+  W_u(c)+\Delta_{v,u}(c)+\Delta_{u,v}(c),
+\]
+where \(W_u(c)\) is written from the viewpoint of \(v\). These weights are nonnegative, at most 7, supported on allowed colors, and sum to \(k\) per job.
+At \(v,c\) the change made by all opposite endpoints is bounded above by \(6\eta x_v d_v\le0.06a_v\).
+Thus the slot sums are at most
+\begin{equation}\tag{D10}\label{eq:D10}
+  d_v+0.86a_v+C_0 h\le n+C_0h.
+\end{equation}
+This is where the dependence of the change bound on the opposite endpoint in \eqref{eq:D2} is used.
+
+\section{Rounding and completion}\label{sec:E}
+
+\begin{lemma}[Three-row rounding]\label{lem:round}
+The graph weights can be rounded to their floors or ceilings so that the sum on any job or slot changes by at most three.
+\end{lemma}
+
+\begin{proof}
+Each weight occurs in three rows of the constraint matrix, one job and two slots. Round it to an integer between its floor and ceiling as follows.
+While fractional variables remain, keep the current sums in all rows containing at least four fractional variables.
+These rows number at most three quarters of the number of fractional variables.
+Move along a nonzero null direction on those variables until one reaches an integral endpoint, then fix the integral variables.
+A row left uncontrolled has at most three fractional variables at the time it is dropped and hence its sum changes by at most three from its original value.
+This proves integral multiplicities at most 7 with at least \(k-3\) entries per job and slot sums at most \(n+C_0h+3\).
+\end{proof}
+
+If \(G\) is empty the conclusion already follows. Otherwise put \(a_{\min}=n-\Delta(G)\) and take \(D=\lceil n-a_{\min}/10+(C_0+1)h+4\rceil\), which dominates the rounded slot sums by \eqref{eq:D10}.
+An entry of job \(uv\) is the pair \(\{(u,c),(v,c)\}\) with its rounded multiplicity.
+Distinct pairs at a job are disjoint.
+Slot-pair and job-slot multiplicities are at most 7 by simplicity of \(G\).
+
+\subsection{Reserving whole graph colors}\label{sec:E.1}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+We have \(0.9n\le D\le n+o(n)\), \(\log D/\log n\to1\) and \(k\ge n+100g-a_{\min}/10\). In particular each job has at least \(D+50g\) entries for sufficiently large \(n\).
+Independently put each \emph{color name} into a reserve with probability \(g/n\), after rounding.
+This reserve is used only for the graph.
+Every job has at least \((k-3)/7\) distinct available names of positive multiplicity.
+With simultaneous positive probability each job has at least \(g/16\) such names in reserve and at most \(4g\) reserved occurrences counting multiplicity.
+Indeed the distinct-name mean is at least \(g/8\) and the occurrence mean at most \(2g\).
+Use \eqref{eq:4} of the appendix with bounds 1 and 7 respectively, and a union bound.
+
+Remove all reserved occurrences and trim each job to exactly \(D\) remaining entries. Make a triple of a job and its two slots for each entry, keeping repeated triples labelled.
+All degrees are at most \(D\), job degrees are exactly \(D\), and all pair degrees are at most 7.
+Complete to a regular system by \eqref{eq:56} of the appendix, using \(3(2D+1)\) copies with no padding at jobs.
+The system has polynomial order in \(D\).
+
+Fix one copy. For each graph vertex \(v\) let \(S_v\) be its incident jobs in this copy, of size at most \(n\).
+We need a matching missing \(o(g)\) jobs of each \(S_v\).
+The local guarantee is essential here because a bound only on the total number of uncovered vertices could allow a whole star of missed jobs.
+To apply Proposition~\ref{prop:local}, proved in Section~\ref{app:8.3}, extend the index graph by one auxiliary index per \(v\) adjacent to the jobs of \(S_v\).
+The maximum degree stays below \(10D\), since each job gains only two adjacencies.
+Use the indicator of \(S_v\) restricted to free jobs as a local test function in \eqref{eq:54}.
+Protected jobs and those in centers are covered even after all switches.
+Taking \(t=\lceil\log D/\log\log D\rceil\) in the appendix, \eqref{eq:54} and \eqref{eq:55} bound the number missed in \(S_v\) by
+\begin{equation}\tag{E1}\label{eq:E1}
+  3n D^{-2/3}(\log D)^{1000001}
+      +2D^{1/3}(\log D)^{16}=o(g).
+\end{equation}
+After deleting padding, retain only the assignments in the fixed copy. No job loses a covering triple by this deletion.
+All uncovered graph edges can now be colored greedily from their reserved names, since each sees at most \(o(g)\) other uncovered graph edges.
+No reserved name was used in the main graph matching.
+The support restriction already excludes conflicts with all previously colored non-graph edges.
+This proves \eqref{eq:A0} and the universal bound.
+\end{proof}
+
+One can also apply Theorem~\ref{thm:choice} directly after rounding if one uses \(g=n^{1/3}(\log n)^{2000000}\) in \eqref{eq:A0}.
+The slot trimming in Section~\ref{app:9} is useful for general job systems without shared color names.
+Equation~\eqref{eq:E1} avoids needing it here.
+
+\section{A shorter argument at the square-root scale}\label{sec:F}
+
+We prove Theorem~\ref{thm:short}, that is, \eqref{eq:A0} with \(g=\sqrt n(\log n)^{10}\), independently of the long exchanges and matrix iteration.
+From Sections~\ref{app:4}--\ref{app:9} we use only the elementary padding formula~\eqref{eq:56}.
+Follow Sections~\ref{sec:A}--\ref{sec:E.1} through the construction of the regular triple system.
+Write \(X=\log D\).
+
+\begin{lemma}\label{lem:short}
+In a \(D\)-regular triple system of polynomial order and pair degree at most \(7\), prescribe a polynomial number of sets \(S\) of at most \(2D\) vertices each.
+There is a matching missing \(O(\sqrt D\,X^8)\) vertices in each \(S\).
+\end{lemma}
+
+\begin{proof}
+Start with weight \(1/D\) per triple. Set \(\theta=1/100,\ u=1-\theta,\ p_i=u^i\), and stop at the first \(j\) with \(p_j\le D^{-1/2}X^8\), so \(j=O(X)\).
+At step \(i<j\) assume all remaining real degrees (weight sums) are at most one.
+Supplement them by singletons to exactly one.
+Mark sets at rate \(2\theta\) times weight, retain isolated marks with the coin in Lemma~\ref{lem:onelayer}, and delete all covered vertices, recording only the real retained triples.
+For a real surviving triple multiply its weight by
+\[
+  u^{-2}/(1+e_i),\qquad e_i=X/(\sqrt D\,p_i).
+\]
+Discard surviving singletons and supplement anew. Consequently all pair sums at step \(i\) are at most \(\lambda_i=7/(D p_i^2)\), which is \(O(X^{-16})\) throughout.
+
+Here are the estimates guaranteeing the degree assumption at each step. Each vertex has survival probability \(u\).
+Two distinct vertices have joint survival probability \(u^2+O(\lambda_i)\), by the same two-hit calculation as in Lemma~\ref{lem:onelayer} with pair bound \(\lambda_i\).
+At a given vertex \(y\) take the real incident weight sum, testing survival only of the two other points of each triple and multiplying by \(u^{-2}\).
+Its conditional mean is the old real degree up to \(O(\lambda_i)\).
+The cost of changing the flag at \(z\ne y\) is at most \(u^{-2}\) times the pair sum at \(y,z\).
+These costs sum to at most \(2u^{-2}\), with maximum at most \(u^{-2}\lambda_i\).
+A replacement changes boundedly many vertices, and the sum of conditional replacement probabilities affecting a given vertex is \(O(1)\).
+To see the latter assertion, observe that the marks at a vertex block one another, so at most two of them can have at most one blocker.
+Only those marks can be lost or become isolated on a single replacement, apart from the cost of new marks.
+Hence \(V\) in \eqref{eq:2} is \(O(\lambda_i)\) by summing squared flag costs.
+Estimate \eqref{eq:2} at a sufficiently large constant times \(X\) and Markov's inequality give deviation \(O(\sqrt{X\lambda_i})\) with any required inverse polynomial failure probability.
+Together with the mean error this is at most \(e_i\) eventually.
+
+At surviving \(y\) this tested sum divided by \(1+e_i\) is precisely its new real degree. Thus the maximum deficiency \(\eta_i\) starts at zero and satisfies
+\(\eta_{i+1}\le\eta_i+2e_i\), whence \(\eta_i=O(X/(\sqrt D p_i))\) by a geometric sum. In particular the upper degree assumption is preserved. For each \(S\) let \(s_i\) count current surviving vertices in \(S\). The same replacement calculation on their count gives squared-change sum \(O(s_i)\), hence
+\[
+  s_{i+1}\le u s_i+C\sqrt{X s_i},\qquad
+      s_i\le 2p_i |S|+O(X).
+\]
+The second estimate follows by completing the square and summing the geometric series in \(\sqrt u\).
+At most \(O(\eta_i s_i+X)\) vertices in \(S\) are hit by supplementary singletons at this step, by \eqref{eq:4} on raw marks.
+All tests can be met by a union bound in each layer.
+The total missed in \(S\) is at most
+\[
+  s_j+O\left(\sum_{i<j}(\eta_i s_i+X)\right)
+      =O(\sqrt D X^8)=o(g).
+\]
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:short}]
+Take the sets \(S_v\) from Section~\ref{sec:E.1}, which have size at most \(n\le2D\), and apply Lemma~\ref{lem:short}.
+This proves the replacement for \eqref{eq:E1}. The same reserve completion finishes the shorter argument.
+\end{proof}
+
+\section{Other exact cases}\label{sec:G}
+
+\subsection{A matching criterion for disjoint pairs}\label{sec:G.1}
+
+\begin{proof}[Proof of Proposition~\ref{prop:pairs}]
+If a family of \(m\) edges on \(n\) points has \(m\le n\), distinct choices from \(n\)-lists suffice.
+More generally if there are \(m-n>0\) pairwise job-disjoint pairs of disjoint edges, then arbitrary \(n\)-lists suffice.
+Partition the jobs into \(n\) groups of size one or two using those pairs.
+Require colors of different groups to differ.
+Whenever a two-element group has a common color, assign it to both members and delete it from the remaining lists.
+Induct on the number of groups.
+When there is no such group, any subfamily of at most the remaining group count has enough names in its union, and any larger subfamily contains a whole pair and therefore has at least twice the group count in its union.
+This is the distinct representatives criterion, which follows from the flow proof in Section~\ref{sec:D.1} with unit supplies and capacities (augment by unit paths for integrality).
+In particular this handles arbitrary deletions from either type of plane with exactly \(n\) lines.
+It does not assume a common palette.
+\end{proof}
+
+\subsection{Two neighborhoods of planes}\label{sec:G.2}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}\ref{case:plane} (replacing a line)]
+In a projective plane of order \(q\ge2\), delete one line and insert an arbitrary linear family on its \(q+1\) points.
+Lists of size \(n=q^2+q+1\) suffice.
+Give the other \(n-1\) lines distinct listed colors.
+Each of the \(q+1\) points is now incident to \(q\) colored lines.
+Process the inserted edges in descending size.
+A job of size \(s\) has at most \(s q\) old-line neighbors and at most
+\(s(q/(s-1)-1)\) preceding new neighbors by the local pair budget. Their sum is less than \(n\). Indeed the function \(s(q-1)+q+q/(s-1)\) is convex for \(s>1\), and at \(2,q+1\) it is \(4q-2,q(q+1)\), respectively, both below \(n\). Greedy choices suffice, with arbitrary lists on all the edges. (Alternatively, each of the inserted edges can be greedily paired with a distinct disjoint surviving line, giving another proof via Proposition~\ref{prop:pairs}.)
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}\ref{case:large} (one large edge)]
+If an edge \(F\) has size \(n-t\) with \(0\le t\le\sqrt n\), \(n\)-lists suffice for sufficiently large \(n\).
+The case \(t=0\) is immediate.
+Write \(T=V\setminus F\).
+All other edges have at most one point of \(F\).
+Color \(F\) and all edges with at least two points of \(T\) first.
+There are at most \(1+\binom t2\) such edges, so distinct choices suffice.
+The remaining jobs are graph edges from \(T\) to \(F\).
+Write \(m=n-t\).
+At any \(v\in T\) the loss is at most \(t-1\).
+At \(w\in F\) it is at most \(1+b_w\), where \(b_w\) counts the other already colored edges at \(w\).
+We have \(b_w\le t/2\) and \(\sum b_w\le\binom t2\).
+Thus an edge at \(w\) retains at least \(m-b_w\) names.
+
+Index the \(T\) vertices by \(0,\ldots,t-1\) and the \(F\) vertices by \(0,\ldots,m-1\), putting positive \(b_w\) first.
+Give edge \(ij\) the auxiliary number \(a=(i+j)\bmod m\).
+Orient its conflicts toward smaller numbers at \(T\) and larger numbers at \(F\).
+Incident numbers are distinct.
+Outdegree is at most \(a+(m-1-a)=m-1\).
+If \(b_w>0\) it is at most \(\binom t2+2t\), using \(j<\binom t2\) and at most \(t-1\) other edges at \(w\).
+This is less than \(m-b_w\) for all sufficiently large \(n\), since \(t\le\sqrt n\).
+
+Here is why these outdegree bounds give a list coloring. In any induced set of jobs take a stable matching of the corresponding bipartite edges, preferring the neighbors in the direction of the orientations.
+To construct it, unmatched \(T\) vertices propose in order of preference to their remaining acceptable neighbors, one proposal per edge, and each \(F\) vertex holds its best proposal so far and rejects the rest.
+At termination each unchosen edge has at least one endpoint matched to a preferred edge, since it was rejected or the proposer stopped earlier.
+Thus the matching is independent and every other job in the set has an outgoing conflict to it.
+For any one remaining color take this matching among jobs offering that color and assign it to them.
+Delete those jobs and the name.
+Each other job losing a name loses at least one outgoing conflict, so list sizes continue to exceed outdegrees.
+Induct to finish.
+This argument makes no color exchanges between unequal lists.
+\end{proof}
+
+\subsection{Few vertices of nearly full graph degree}\label{sec:G.3}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}\ref{case:few}]
+Let \(g=n^{1/3}(\log n)^{1000010}\). Suppose all edges have size at most \(\sqrt n/2\), and let \(H_0=\{v:a_v<1000g\}\).
+If \(t=|H_0|\le g\), arbitrary \(n\)-lists suffice for all sufficiently large \(n\).
+
+It suffices to consider \(t>0\). Color all non-graph edges meeting \(H_0\) and all graph edges internal to \(H_0\) with distinct listed colors.
+Their number is bounded by \(1000tg+\binom t2=o(n)\).
+Call the number incident to \(v\in H_0\) among these jobs \(z_v\).
+Write \(D_v=n-z_v\).
+Among the other vertices call \(u\) exceptional if some job just colored contains it.
+Their number is at most \(\sum_{v\in H_0}a_v\le1000tg=o(n)\) by \eqref{eq:A1}.
+At any outside vertex at most \(t\) jobs through it can meet \(H_0\), by linearity.
+
+The remaining jobs touching \(H_0\) form a bipartite graph across this cut. At \(v\in H_0\) its degree is at most \(D_v-1\), since all original jobs at \(v\) number at most \(n-1\).
+Each edge \(vu\) has at least \(D_v\) residual choices for ordinary \(u\) and at least \(D_v-t\) for exceptional \(u\).
+Give each such edge an auxiliary integer from \([0,D_v-1]\), distinct at both endpoints, with integer at least \(2t\) when \(u\) is exceptional.
+Here are details for the existence of the integers.
+
+Process vertices \(v\) in \(H_0\) one at a time. In the current row of edges, each position forbids at most \(t\) previously used numbers and each number is forbidden in at most \(t\) positions, since earlier rows are injective.
+Assign the exceptional positions first, greedily using numbers at least \(2t\).
+This is possible because \(D_v=n-o(n)\) and there are \(o(n)\) such positions.
+There remain \(d=n-o(n)\) numbers and at most \(d\) unfilled positions.
+Any nonempty group of at most \(d-t\) positions sees at least \(d-t\) available numbers in its union.
+A larger group has more than \(t\) positions and therefore sees every number.
+Distinct representatives fill the row.
+
+Orient conflicts toward larger numbers at \(H_0\) and smaller numbers outside. A job with number \(a\) has outdegree at most \(D_v-1-a+\min(a,t-1)\).
+This is strictly below its residual list size in both cases.
+The stable matching argument above for bipartite orientations colors all these jobs.
+In particular every remaining edge avoids \(H_0\).
+
+For clarity, we detail the small changes to the estimates for the remaining family. Keep \(n\) as the ground-set size, with isolated vertices allowed.
+Its graph degrees are now at most \(n-1000g\).
+Use the new degrees and hence the new \(a_v,x_v,A\).
+Each outside vertex lost at most \(t\) colors.
+Keep \(k'=n-2t\) names on graph edges, and on other edges keep lists of size \(n-L\), with \(L=\lceil t\sqrt n/2\rceil=o(n)\).
+Use the new graph lists to define the popular palettes, of size \(k'\).
+
+In Section~\ref{sec:B.2} peel at degree at most \(n-L-K_0 n/s\), so the conditional probability bounds are unchanged.
+In a nonempty core, the right side of the defect bound in \eqref{eq:B2} increases by \((r-1)L/n\).
+For any edge of size \(s\) use the relaxed upper bound \(s-r+1+K_0+rL/n\) on its defect sum.
+Thus \eqref{eq:B3} holds with \(K_0+rL/n\) in place of \(K_0\).
+Indeed, the neighborhood lower bound is \(n-L-K_0n/r\), its excess sum is at most \((K_0+1)n+rL\), and the same additive term \(rL\) suffices in the outside-point deficit sum.
+In the volume ratio the increase is at most \(200L/(\rho zn)=o(1)\), because \(z\ge1/2\).
+The strict constant gap in Section~\ref{sec:B.3} still applies.
+No near-plane branch is needed.
+
+The color subset used by the upper family has the same concentration bounds since the input lists have size \((1-o(1))n\), and the main lists retain at least \((1-\rho z)n\) since \(L=o(n)\).
+In Section~\ref{sec:B.5} the initial count is \(n-L\), which for large \(n\) still gives at least \(n\exp(-8M)/2\) surviving names with the same tail estimate (use downward deviation \(n/4\) on the rescaled process).
+For \(|f|\le\sqrt B\), the lower bound on \(l_f\) is now \(n-L-|f|n/(B-1)\), which still gives \eqref{eq:C5} by the strict margin there.
+
+All subsequent uses of the graph list size through Section~\ref{sec:D} require only \(k'/n\to1\), as the cut cardinalities and row sums are computed with \(k'\).
+The inequality in Section~\ref{sec:E.1} holds because \(D\le n-100g+O(h)\) while \(k'\ge n-2g\).
+The same reserve and missed-set bounds finish the graph.
+Thus the stated exact case follows.
+\end{proof}
+
+\section{Obstructions to exact completion at full graph degree}\label{sec:obstructions}
+
+The open case for the method is the general list EFL bound when some graph degrees are close to \(n-1\).
+We give three obstructions to particular completion procedures.
+The second and third distinguish the existence of a coloring from the extension of a prescribed partial coloring.
+
+\begin{proposition}[Reserve capacity]\label{prop:capacity}
+Suppose the \(d_v\) graph edges at \(v\) have a common \(n\)-list. If each must receive weight \(D>0\) and no slot can carry more than \(D\), then a reserve at \(v\) has size at most \(n-d_v\).
+\end{proposition}
+
+\begin{proof}
+Sum the demands of the \(d_v\) jobs at \(v\) and compare them with the total capacity of the unreserved slots.
+If \(r\) names at \(v\) are set aside for later, this gives
+\[
+  d_vD\le(n-r)D,\qquad r\le n-d_v.
+\]
+In particular \(d_v=n-1\) permits at most one reserved name, even for real weights before any rounding.
+Multiplying the number of labelled occurrences changes neither side of this inequality.
+If one uses an unreserved, uniform choice theorem demanding weight \(D+z\) per job, the same argument gives \(z/D\le 1/(n-1)\) at this vertex.
+This precludes an additive power of \(n\) for \(D\) of order \(n\).
+\end{proof}
+
+Such a vertex occurs in \(K_n\). It remains after replacing the three edges of a triangle avoiding \(v\) by one triple, giving a mixed linear instance.
+The completion in Section~\ref{sec:E.1} requires many distinct reserved names at every job to cover the guaranteed missed set.
+At \(k=n\) its regularization with this reserve is impossible on these inputs.
+The obstruction already holds before concentration estimates enter.
+Eliminating the additive \(O(h)\) tolerance in Section~\ref{sec:D} and the three units of rounding error in Lemma~\ref{lem:round} would leave the same capacity constraint.
+
+\begin{proposition}[Changes forced by a star]\label{prop:repair}
+For every odd \(n\ge5\) there are unequal \(n\)-lists on \(K_n\) admitting both a full proper coloring and a proper coloring of the complement of a star such that every full coloring changes at least \(\lceil(n-3)/2\rceil\) of the previously colored edges.
+\end{proposition}
+
+\begin{proof}
+For every odd \(n\ge5\) take the graph \(K_n\) with vertices labelled \(0,\ldots,n-1\), leaving the star at \(n-1\) uncolored.
+Write \(m=n-2\), which is odd.
+On the other vertices identify \(0,\ldots,m-1\) with \(\mathbb Z_m\) and the last vertex \(m\) with \(\infty\).
+Give \(xy\) with two finite endpoints color \((x+y)/2\bmod m\), and \(x\infty\) color \(x\).
+Each vertex sees every name \(0,\ldots,m-1\) exactly once, since division by two permutes the residues.
+If the star lists are all \(0,\ldots,n-1\), every spoke now has the same two choices.
+The \(n-1\) spokes cannot be completed with those choices.
+In fact at least \(n-3\) leaves must use a previously blocked color.
+At least \(\lceil(n-3)/2\rceil\) old edges must change because each changed edge touches only two leaves.
+
+Both the bad partial coloring and a full coloring can be made legal on the same unequal lists.
+On all edges the assignment \(xy\mapsto x+y\bmod n\) using the original integer labels is proper.
+On each nonstar edge delete a name different from both its partial color and its full color from the common \(n\)-list, inserting a fresh private name.
+Keep the star lists unchanged.
+The obstruction and the alternative full coloring both persist.
+This rules out uniformly bounded repair of arbitrary such boundaries.
+\end{proof}
+
+Even a two-color exchange may be illegal. A path of two edges with lists \(\{0,2,3\}\) and \(\{1,2,3\}\) colored 0 and 1 has a proper abstract color reversal, but each reversed color is unavailable.
+Adding identical extra names to the two lists preserves this failure.
+A successful absorption argument must control the actual receiving lists or choose the partial coloring in a way that supplies all exchanges.
+
+\begin{example}[Affine lines and a star]\label{ex:affine}
+On the nine points of the affine plane over \(\mathbb F_3\), take its twelve lines as triples.
+Add a tenth point with all nine graph spokes and use identical ten-name lists.
+The four directions each partition the nine points into three disjoint lines.
+Color by direction.
+Every leaf loses the same four colors, leaving just six names across nine jobs at the center.
+The sum of available unit capacities there is six.
+Each spoke still has
+\[
+  |L'|=6=(9+1)/2+1.
+\]
+The local average degree inequality is therefore insufficient. For arbitrarily large examples use the affine lines on \(\mathbb F_3^d\), where a direction is a one-dimensional subspace.
+Each pair determines one line, and the \((3^d-1)/2\) directions partition the lines into parallel classes covering all points.
+Color each parallel class by its direction and add a center adjacent to all \(N=3^d\) points.
+With common lists of size \(N+1\), the remaining spoke lists are identical and have size
+\[
+  N+1-\frac{N-1}{2}=\frac{N+1}{2}+1<N
+   \qquad(d\ge2).
+\]
+The endpoint degrees of each spoke are \(N\) and \(1\). Even fractionally the \(N\) unit demands exceed the capacity of the available columns at the center.
+\end{example}
+
+The ten-point instance also admits a full coloring. For example, identify the points with \(\mathbb F_3^2\), use nine distinct point names on the corresponding spokes, and use a tenth name for one parallel class.
+For each of the three remaining classes choose a different line of the tenth-colored class.
+Its three points meet the three lines of the given class in distinct points.
+Assign their names cyclically to the next line in that class.
+Each name is used on a line missing its own point, and within the triples the only repeated name belongs to the disjoint parallel class.
+
+The availability tests \eqref{eq:C2} and \eqref{eq:C3} control losses along both lists and columns.
+The cuts in Section~\ref{sec:D} also use the tests outside the most frequent \(k\) names.
+The example explains why an estimate based solely on average loads would leave a gap.
+
+Proposition~\ref{prop:pairs} covers a plane with \(n\) lines and all its subfamilies. Section~\ref{sec:B.4} handles the near-square-root range by the incidence matrix.
+In Section~\ref{sec:G} the line replacement and the edge of size at least \(n-\sqrt n\) admit exact arguments, the latter using a stable matching for each actual list color.
+The graph degree criterion covers every system without graph edges.
+Theorem~\ref{thm:exact}\ref{case:few} allows up to \(g\) exceptions when all sizes are at most \(\sqrt n/2\).
+Outside these regimes a single nearly universal graph vertex can still leave less slack than the final matching requires, even when the other vertices have large deficits.
+
+\begin{remark}[Computational verification]\label{rem:computations}
+The companion program \texttt{verify\_list\_efl.py} uses exact integer and rational arithmetic throughout, with no floating-point operations.
+It checks finite algebraic identities, endpoint exponents on affine ranges and explicit inequalities among the constants in the peeling, probability, flow, rounding and reserve arguments.
+It constructs two small projective planes, an affine triple system and mixed-rank examples.
+It tests actual list colorings and nonextendable partial colorings, compares the disjoint-pair criterion with exhaustive matching, and compares interval flow cuts with direct integral row choices.
+The bipartite examples construct priorities and run the stable matching step.
+
+Other checks cover three-row rounding, padding, repeated entries, switch compatibility, the whole-color reserve and the short deficiency recurrence.
+The program tests a noncommuting resampling trace identity, a small independent marked layer, pin closures and transition discounts, and four steps of the centered update on small sets with and without deterministic matrix bias.
+It includes \(35\) negative controls.
+The concentration inequalities, uniform high-moment bounds, path counts for arbitrary lengths, simultaneous existence at all steps and asymptotic conclusions are proved analytically.
+\end{remark}
+
+\appendix
+\section{Local matchings in triple systems and disjoint choices}\label{sec:appendix}
+
+We reset the notation throughout this appendix. The staged long-exchange framework is due to Wu and Peng \cite{WP} (2026).
+We give the construction and its proof in full, with the local missed-set estimate~\eqref{eq:54} on an augmented index graph and the counting details for entries repeated up to \(L=7\) times.
+The proof of the main theorem uses the local matching conclusion.
+The disjoint-choice theorem gives a second completion in which entries need not arise from shared color names.
+The elementary estimates in Section~\ref{app:2} are also used independently in the main text.
+
+\subsection{Results and the exchange construction}\label{app:1}
+
+All edges are labelled sets. Degrees count labels. In a triple system put
+\(d(x,y)=|\{e:x,y\in e\}|\) for distinct vertices, and \(d(x,x)=0\).
+Use natural logarithms, \(X=\log D\), and the following constants.
+\[
+  A_0=100000,\qquad B_0=1000000,\qquad C_0=2000000.
+\]
+Take \(D\) a sufficiently large integer and \(1\le\mu\le X\). The size threshold is absolute and is not evaluated. For
+\(1\le t\le\lceil X/\log X\rceil\) put
+\[
+  \begin{gathered}
+   s=2t+1,\qquad \ell=3t+3,\qquad K=\ell+t,\\
+   b_t=\frac{s}{\ell-1}=\frac23-\frac1{3(3t+2)},\qquad
+   \alpha_t=1-b_t=\frac{t+1}{3t+2}.
+  \end{gathered}
+\]
+In the following statements one may use \((b,\alpha)=(b_t,\alpha_t)\) for any such \(t\), or \((2/3,1/3)\).
+
+\begin{theorem}[Matching in a triple system]\label{thm:matching}
+In every finite \(D\)-regular triple system on \(N\) vertices of pair degrees at most \(\mu\) there is a matching with uncovered set \(U\) satisfying
+\[
+  \max_v\sum_{x\in U}d(v,x)\le D^\alpha X^{B_0+5},
+   \qquad |U|\le (N/2)D^{-b} X^{B_0+5}.
+\]
+With maximum degree at most \(D\) the global bound holds with an additional
+\(O(D^{-1}\sum_x(D-\deg x))\). No estimates involve the order of the system except for the indicated counts.
+\end{theorem}
+
+\begin{proposition}[Local form of Theorem~\ref{thm:matching}]\label{prop:local}
+In the regular case take an index graph of maximum degree at most \(10D\) containing all adjacencies within triples.
+Extra vertices and edges are allowed.
+The construction first fixes a protected matching and a disjoint matching of centers.
+Write \(V_{\rm free}\) for the points in neither.
+After this step one may prescribe, at each index, up to \(D^{20}\) nonnegative functions \(\tau\) supported on \(V_{\rm free}\) within distance ten of the index.
+There is a completion covering every point outside \(V_{\rm free}\) such that, simultaneously for these functions,
+\[
+  \sum_{x\in U}\tau(x)
+   \le 3p_*\|\tau\|_1+X^{16}m(1)\|\tau\|_\infty,
+   \qquad p_*=D^{-b_t}X^{B_0},
+\]
+where \(m(1)\le 2D^{1/3}\) is given in \eqref{eq:46}. The additional local tests allowed at the first layer are specified in Section~\ref{app:8.3}.
+\end{proposition}
+
+\begin{theorem}[Disjoint choices with repeated entries]\label{thm:choice}
+In a finite system of jobs and slots, each entry offered at a job is an unordered pair of distinct slots.
+Distinct pairs at the same job are disjoint.
+Each such pair can occur up to \(L=7\) times at that job.
+Each slot belongs to at most \(D\) occurrences overall and each slot pair occurs at most \(\mu\) times overall, with \(L\le\mu\le X\).
+Disjoint choices at all jobs exist if each offers at least
+\[
+  k=D+\lceil16 D^\alpha X^{C_0}\rceil
+\]
+entries, counting repetitions.
+\end{theorem}
+
+\paragraph{The exchange.}
+Remove \(t\) disjoint matching triples and insert \(s\) triples. Join consecutive removed triples by one inserted triple using a point of each and one free leaf.
+Give every remaining point of a removed triple an arm with two free leaves.
+There are \(t-1\) connectors and \(3t-2(t-1)=t+2\) arms, giving \(s=2t+1\) inserted triples and \(\ell=(t-1)+2(t+2)\) free leaves.
+All \(6t+3\) points are distinct.
+Record as a choice its \(\ell\) leaves and its \(t\) removed triples, called centers.
+Distinct choices in a matching of these sets may be executed simultaneously.
+Two facts are important for long paths.
+
+\begin{itemize}[leftmargin=1.5em]
+\item Treat a center as one position. In the resulting tree of triples, two prescribed positions of a triple determine the third up to bounded ambiguity.
+Closing prescribed sets under this rule gives an integer count of savings which increases by one at every transition of the concentration recurrence.
+\item A degree correction using a local approximate inverse leaves a product of a random row and a potential from the same trials. We iterate on a \emph{centered sum of whole edge matrices}. Its small norm between two square roots of the absolute inverse multiplier permits logarithmically many iterations. We prove a separate estimate for replacing a random row by a deterministic row times the survival flags. An absolute-value estimate on this last product would lose a power.
+\end{itemize}
+
+Sections~\ref{app:2}--\ref{app:8} prove the local matching construction. Section~\ref{app:9} applies the construction to the finite choice problem.
+The proof uses elementary finite-dimensional linear algebra, calculus and the elementary inequalities of expectation.
+We give the probability estimates used below.
+
+\subsection{Product spaces}\label{app:2}
+
+All trials at one step are independent finite variables. For replacement of trial \(i\) by a fresh copy use superscript \(i\), difference \(\delta_i F=F^i-F\), and conditional integration \(\mathbb E_i'\) in the copy.
+Write \([F]_a=(\mathbb E\|F\|^a)^{1/a}\), with Euclidean norm for vectors, operator norm for matrices unless specified.
+Write \(\nabla F\) for the array of differences with the copy probabilities as measure, using counting measure on \(i\).
+For vector \(F\) view this as a matrix of columns \(\delta_i F\) times square roots of the probabilities.
+Its squared Hilbert--Schmidt norm is \(V(F)=\sum_i\mathbb E_i'\|\delta_i F\|^2\).
+For a scalar put \(V_+(F)=\sum_i\mathbb E_i'(F-F^i)_+^2\).
+
+\begin{lemma}[Covariance]\label{lem:cov}
+For scalar \(f\), vector \(g\) in any finite normed space and \(a\ge2\),
+\begin{equation}\tag{1}\label{eq:1}
+  \|\mathbb E(fg)-\mathbb E f\,\mathbb E g\|
+   \le \sum_i [\delta_i f]_{a/(a-1)}[\delta_i g]_a.
+\end{equation}
+Here the copy is included in the norms.
+\end{lemma}
+
+\begin{proof}
+The successive martingale differences on exposure in order are conditional expectations of \(-\delta_i\) given the first \(i\) trials.
+Only equal indices contribute.
+Apply H\"older and Jensen.
+The same proof works with an inner product in place of multiplication, and with exponents \(1,\infty\).
+It gives \(\mathbb E\|F-\mathbb E F\|^2\le\mathbb E V(F)\) in Hilbert space.
+\end{proof}
+
+\begin{lemma}[Moments on a product space]\label{lem:moments}
+For integers \(a\ge2\) and nonnegative \(F\),
+\[
+  [F]_a\le\mathbb E F+ C\sqrt a\,[\sqrt{V_+(F)}]_a.
+\]
+In particular
+\begin{equation}\tag{2}\label{eq:2}
+  [F-\mathbb E F]_a\le C\sqrt a\,[\sqrt{V(F)}]_a
+\end{equation}
+in Hilbert space.
+\end{lemma}
+
+\begin{proof}
+The second inequality follows from the first by application to the norm and the variance bound.
+To prove the first, observe that \(Y\mapsto\mathbb E Y^r-(\mathbb E Y)^r\), \(1<r\le2\), is convex on nonnegative variables.
+Its second variation for positive variables is nonnegative by Cauchy--Schwarz and \(\mathbb E Y^{2-r}\le(\mathbb E Y)^{2-r}\), then use continuity.
+It is bounded by the sum of the expected coordinate functionals, by splitting off a coordinate, adding and subtracting the expected power of its conditional average, and using induction and convexity.
+Each coordinate functional is at most the covariance with \(rY^{r-1}\) by the tangent inequality.
+Symmetrize that covariance and take \(Y=F^{j-1},r=j/(j-1)\).
+With \(a_j=[F]_j,\ v=[\sqrt{V_+(F)}]_a\), the mean value theorem on the larger side gives
+\(a_j^j-a_{j-1}^j\le j\mathbb E F^{j-2}V_+(F)\le j a_j^{j-2}v^2\)
+for \(2\le j\le a\). Either \(a_j^2\le 2jv^2\) or \(a_j^2-a_{j-1}^2\le4v^2\), using \(1-(1-u)^{2/j}\le4u/j\) for \(0\le u\le1/2\).
+This proves the claim.
+\end{proof}
+
+\begin{lemma}[Lower tail]\label{lem:lower}
+If \(F\ge0,\ |\delta_i F|\le B,\ V_+(F)\le B F\), \(B\ge1\), then
+\begin{equation}\tag{3}\label{eq:3}
+  \Pr(F<\mathbb E F/2)\le\exp(-\mathbb E F/(16eB)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Division by \(r-1\) and passage to 1 above bounds entropy \(\mathbb E Y\log Y-\mathbb E Y\log\mathbb E Y\) by the sum of expected coordinate covariances with \(\log Y\).
+For \(Y=e^{-hF},0<h\le1/B\), symmetrize on \(F>F^i\) to bound this by \(eh^2\mathbb E Y V_+(F)\le eBh^2\mathbb E Y\,\mathbb E F\), since the covariance with \(F\) is nonpositive.
+Thus \((h^{-1}\log\mathbb E Y)'\le eB\mathbb E F\).
+Integrate from zero and take \(h=1/(4eB)\) in Markov's inequality.
+\end{proof}
+
+\begin{lemma}[Weighted indicators]\label{lem:indicators}
+For a sum \(Y\) of independent indicators weighted in \([0,H]\), \(H>0\), with mean \(u\),
+\begin{equation}\tag{4}\label{eq:4}
+  \Pr(Y<u/2)\le e^{-u/(8H)},\quad
+   \Pr(Y\ge w)\le e^{(u-w\log2)/H},\quad [Y]_a\le C(u+aH).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use \(\mathbb E e^{hY/H}\le \exp((e^h-1)u/H)\) by convexity, with \(h=\pm\log 2\), and integrate the tail beyond \(2u\), using \(a!\le a^a\).
+For unit weights the upper bound at integer \(j\ge1\) is also \((eu/j)^j\) by counting \(j\)-subsets and integrating \(\log x\) to bound the factorial.
+\end{proof}
+
+\subsubsection{Matrix moments}\label{app:2.1}
+
+\begin{lemma}[Matrix moments]\label{lem:matrix}
+For symmetric \(n\)-dimensional \(F\), set \(V_*=\sum_i\mathbb E_i'(\delta_i F)^2\). For integer \(a\ge2,\ \log(2n)\le a\),
+\begin{equation}\tag{5}\label{eq:5}
+  [F-\mathbb E F]_a\le C\sqrt a\,[\,\|V_*\|\,]_{a}^{1/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give a proof to specify the dimension cost. Let \(P_v\) average the function after independently refreshing coordinates with probability \(1-e^{-v}\).
+The commuting coordinate averages give \(P_v'=-\sum_i(1-\mathbb E_i)P_v\), with \(\mathbb E_i\) averaging coordinate \(i\).
+For \(Y=F-\mathbb E F\), \(G=\int_0^\infty P_vY\,dv\) exists by expansion of that finite product.
+Thus \(\sum_i(1-\mathbb E_i)G=Y\) and
+\[
+  \mathbb E\operatorname{tr}Y^{2a}
+    =\tfrac12\sum_i\mathbb E\operatorname{tr}\big(\delta_i G\,\delta_i(Y^{2a-1})\big).
+\]
+The square of a symmetric average is at most the average square in quadratic form, by testing vectors.
+The difference of \(P_vY\) is \(e^{-v}\) times the average difference refreshing only the other coordinates. Hence
+\(\sum_i\mathbb E_i'(\delta_i P_vY)^2\preceq e^{-v}P_v V_*\), since keeping coordinate \(i\) has probability \(e^{-v}\). Integrating with Cauchy--Schwarz using density \(e^{-v/2}/2\) shows that \(V_G=\sum_i\mathbb E_i'(\delta_i G)^2\) has operator norm of \(a\)-moment at most \(4[V_*]_a\).
+
+For symmetric \(U,V,W\) expand \(\operatorname{tr}W(U^{2a-1}-V^{2a-1})\) in the two eigenbases.
+Each term has the product of corresponding entries of \(W,U-V\) times a divided difference bounded by \((2a-1)(|u|^{2a-2}+|v|^{2a-2})\), also at equality of eigenvalues.
+Bound the product by half the sum of squares.
+Summing and using exchangeability gives
+\[
+  \mathbb E\operatorname{tr}Y^{2a}
+   \le C a\,\mathbb E\operatorname{tr}(V_G+V_*)Y^{2a-2}.
+\]
+Bound by the operator norm times the trace, then apply H\"older to the eigenvalues and expectation.
+Dividing yields
+\((\mathbb E\operatorname{tr}Y^{2a})^{1/a}\le C a n^{1/a}[V_*]_a\), proving \eqref{eq:5}. It suffices to count the dimension of a fixed subspace containing all ranges.
+\end{proof}
+
+\begin{corollary}\label{cor:rankone}
+For \(S=\sum Z_i v_i v_i^T\) with independent indicators, \(\|v_i\|^2\le h\), one has
+\begin{equation}\tag{6}\label{eq:6}
+  [S]_a\le C(\|\mathbb E S\|+a h).
+\end{equation}
+\end{corollary}
+\begin{proof}
+We have \(V_*\preceq h(S+\mathbb E S)\) and the quadratic inequality suffices.
+\end{proof}
+
+\subsubsection{Simultaneous tests}\label{app:2.2}
+
+\begin{lemma}[Simultaneous tests]\label{lem:local}
+Join failure events sharing a trial. If degree plus one is at most \(M\) and each probability is at most \(z(1-z)^{M-1}\), \(0<z<1\), all tests can succeed.
+Under conditioning on all successes a further event meeting \(h\) tests has probability inflated by at most \((1-z)^{-h}\).
+\end{lemma}
+
+\begin{proof}
+Induct on the number of other successes conditioned on to bound any conditional failure probability by \(z\).
+Dropping neighbors in the numerator leaves independence, and restoring them in the denominator costs at most \((1-z)^{1-M}\) by the product rule and the shorter conditional bounds.
+Positivity and the further-event assertion follow by that product rule.
+In particular \(1/(4M)\) suffices with \(z=1/(2M)\).
+\end{proof}
+
+\subsection{Sampling, configurations and supports}\label{app:3}
+
+Work in a finite regular system. The empty case is immediate. Use an index graph containing the adjacencies within triples, with extra vertices and edges allowed, of degree at most \(10D\).
+All estimates below are independent of its order.
+Large fixed numerical constants in \(O(\ )\) may be absorbed by one extra power of \(X\) for sufficiently large \(D\).
+
+\paragraph{Layer.}
+Give nonempty sets of size at most \(k'\) nonnegative weights \(w_f\), vertex sums at most one and pair sums at most \(\lambda\).
+Independently mark each with probability \(2\theta w_f\), \(\theta k'\le1/8\).
+Keep each isolated mark with an independent coin of success probability \(1/(2P_f)\), where \(P_f\) is the probability of no other mark meeting \(f\).
+The union bound gives \(P_f\ge3/4\).
+This matching has marginals \(\theta w_f\).
+For disjoint specified positive-weight sets the ratio of the joint probability to the product is
+\(\prod_{g:h_g\ge1}(1-2\theta w_g)^{1-h_g}\), where \(h_g\) counts specified sets met by the outside set \(g\). Its logarithm is between zero and \(4\theta\sum_g\binom{h_g}{2}w_g\).
+
+For selection take \(k'=K,\ \theta=1/(8K)\). When \(K^4\lambda=o(1)\), survival of up to \(K\) vertices has probability
+\begin{equation}\tag{7}\label{eq:7}
+  \prod_x(1-\theta\deg_w x)+O(K^4\lambda).
+\end{equation}
+Ignore retained sets hitting two tested points at cost at most \(\binom K2\theta\lambda\). For each subset of \(j\) points in inclusion-exclusion on coverage, choose disjoint sets each hitting just its own point.
+In the unrestricted product the cost of extra hits or intersections is \(O(K^3\lambda)\theta^j\) by excluding earlier sets and other points using the pair bound.
+The joint ratio differs from 1 by \(O(K^4\lambda)\) by the log bound.
+Sum using \((1+\theta)^K\le e^{1/8}\).
+Each main product is at least \(7/8\).
+
+\paragraph{Freezing.}
+Use \(\rho=1/100\) in place of \(\theta\), weights \(1/D\) on original triples and \(\lambda=\mu/D\).
+Run independent layers on those same triples, accepting kept edges if all their points are still free.
+Protect the first layer.
+Put \(u_0=1,\ u_{j+1}=u_j-\rho u_j^3\) and stop at the first \(H\) with \(u_H\le1/100\).
+This is an absolute constant since \(u_{j+1}^{-2}\ge u_j^{-2}+2\rho\), and \(u_H>(1-\rho)/100\).
+Thin the unprotected accepted edges independently as below to form the center matching \(M_0\).
+Write \(I,S\) for indicators of freedom and of membership in its centers, respectively, with protected points in neither.
+For some \(q=u_H+O(\lambda)\) and \(c=1-\rho-q\), one has \(\mathbb E I_x=q,\ \Pr(f\in M_0)=c/D\).
+For disjoint specified triples \(f_1,\ldots,f_j\) and a disjoint set \(B\) of other points,
+\begin{equation}\tag{8}\label{eq:8}
+  \begin{gathered}
+   \Pr(f_1,\ldots,f_j\in M_0,\ I_B=1)
+   =(c/D)^j q^{|B|}\bigl(1+O(C^{j+|B|+1}\lambda)\bigr),\\
+   I_B=\prod_{x\in B} I_x,
+  \end{gathered}
+\end{equation}
+for \(j+|B|=O(t+1)\), with an absolute \(C\). Throughout, constants raised to \(O(t+1)\) are \(D^{o(1)}\).
+
+To prove this, prescribe the layers of acceptance of the indicated triples. Divide out \((\rho/D)\) for each prescription already made.
+After \(i\) layers the normalized mass with \(h\) additional free points equals
+\(u_i^h\prod u_{l-1}^3\) over prescriptions at layers \(l\le i\), to additive error \(C_i^{h+j+1}\lambda\). Initially this is exact. At the next layer require the points of the \(a\) new prescriptions free in advance, and condition the new retentions on those prescriptions. Their normalized joint mass is \(1+O((a+1)^2\lambda)\) by the ratio formula.
+
+In inclusion-exclusion for a subset of \(d\) of the \(h\) points, fresh distinct choices through these points have sum \(\rho^d(1+O((h+j+1)^4\lambda))\) when avoiding other tested points and old and new prescriptions.
+This follows from the same exclusions and ratio as \eqref{eq:7}, dividing by the prescribed retention probability.
+A multiple hit costs \(O((h+j+1)^2\lambda)\) even conditional on fresh prescriptions by the ratio and a union bound.
+The old normalized prescription mass is bounded by two using the ratio in each of the fixed number of layers and ignoring acceptance.
+For a good tuple the preceding free set has size \(h+3a+2d\).
+The main terms sum to the preceding prescription factor times \(u_i^{3a}u_i^h(1-\rho u_i^2)^h\).
+Summing the errors over at most \(2^h\) subsets and applying the preceding bound at size at most \(3h+3j\) allows a new absolute \(C_{i+1}\).
+Only constantly many iterations occur, including when the required set sizes are traced backwards.
+This proves the assertion before thinning.
+
+For each edge its unprotected acceptance probability is \(a_f/D\) with \(a_f=1-\rho-u_H+O(\lambda)\), by summing over layers.
+Set \(c=\min_f a_f\), keep with probability \(c/a_f\).
+Regularity gives the exact vertex marginal.
+Conditional on old acceptances the chance of deleting an edge at a tested point is \(O(\lambda)\) even when disjoint prescribed edges are kept.
+Sum over the at most \(H^j\) prescriptions and absorb division by the main constant powers into \(C\).
+This proves \eqref{eq:8}.
+In particular for two different vertices any product of their \(I,S\) flags has expectation equal to the product of their means up to \(O(\lambda)\), by summing over incident edges and excluding coincidences or intersections at pair cost.
+
+\paragraph{Options.}
+Use the labelled path in Section~\ref{app:1} with all positions distinguished, including orders.
+In the freezing step a valid label requires distinct points and original edges in all roles, irrespective of flags.
+Its availability requires the center triples in \(M_0\) and all leaves free.
+From a fixed leaf there are \(H_0=\ell(2D)^{s+t}\) unrestricted rooted constructions, including the root position, growing each original edge from one point with the other two ordered.
+The fraction with collisions is \(O(K^2\lambda)\) by forbidding previously exposed points.
+With \(n_y\) valid at \(y\) add an artificial singleton of weight \(1-n_y/H_0\) there.
+For a real label with leaf set \(E\) take prospective weight
+\begin{equation}\tag{9}\label{eq:9}
+  l_e=\frac{q\,\mathbf{1}_{\{\text{centers in }M_0\}}}{H_0\Pr(e\text{ available})}.
+\end{equation}
+When the indicator is one this is \((1+O(C^{O(t+1)}\lambda))/F_0\) with
+\(F_0=\ell 2^{s+t}D^s c^t q^{\ell-1}\).
+
+\paragraph{Selection.}
+After freezing the ordinary vertices are free points. Append to each real option one index for each of its centers, placed at any point of the center.
+In selection assume ordinary degrees at most 1 and center degrees at most \(\beta\le1\).
+Supplement to exactly these targets with singleton weights.
+Use one selection layer and remove covered vertices of either kind, recording retained real options.
+A center singleton only disables the center.
+An ordinary singleton counts as a loss.
+Now \(I\) denotes survival, \(q=1-\theta,\ Q=1-\theta\beta\) are ordinary and center survival probabilities, and
+\begin{equation}\tag{10}\label{eq:10}
+  l_e=q w_e I_{\text{center indices of }e}/\Pr(e\text{ survives}).
+\end{equation}
+Ordinary singletons have \(l_e=w_e\). Ignore center singletons in ordinary rows. In both experiments the available weight is \(l_e I_E\), with \(E\) always the ordinary part.
+Omit zero weights.
+
+\paragraph{Changes of trials.}
+Marks \(Z_{fj}\), coins and final thinning coins are separate trials. Here \(f\) ranges over input sets to the random layer, with \(w_f=1/D\) in freezing.
+Write \(\mathcal C_i\) for changed output edges including changes of status, \(\mathcal S_i\) for their vertices. Put
+\[
+  c_f'=w_f+\sum_j Z_{fj}\mathbf{1}_{\{\text{at most one other marked neighbor in layer }j\}}.
+\]
+This has bounded vertex sums, since at most two such marks meet a vertex in one layer. Pointwise
+\begin{equation}\tag{11}\label{eq:11}
+  \begin{aligned}
+   |\mathcal C_i|+|\mathcal S_i|&=O(1+K^2),\\
+   \sum_i\mathbb E_i'\mathbf{1}_{\{v\in\mathcal S_i\}}&=O(1),\\
+   \sum_i\mathbb E_i'\mathbf{1}_{\{f\in\mathcal C_i\}}&=O(c_f').
+  \end{aligned}
+\end{equation}
+In freezing the first bound is constant. One mark flip affects itself and at most \(k'\) disjoint neighbors isolated on the side without it.
+At a vertex the one isolated mark may change by its own trials or new blockers, of summed rate at most \(2+2\theta k'\).
+New marks there cost at most \(2\theta\), and at most two other marked edges there could lose a unique blocker.
+At freezing a later fixed retained matching propagates a discrepancy through at most one edge per affected vertex.
+Conversely affecting a given point requires previously affecting it or a point of its one later retained edge.
+Thus both bounds grow by constant factors plus constants for a fixed number of layers.
+The thinning coins add at most one relevant change at a vertex.
+Without a qualifying mark on \(f\), a single replacement can put it in the output only by creating its own new mark.
+Otherwise use the vertex bound.
+This proves \eqref{eq:11}.
+In particular costs bounded by a sum over \(\mathcal S_i\) of \(a_v\ge0\) have summed conditional squares at most \(O(1+K^2)\sum a_v^2\).
+
+\subsection{Counts, Gram matrices and the cost of resampling}\label{app:4}
+
+\subsubsection{Uniform local counts}\label{app:4.1}
+
+For freezing, fix an entry point \(y\) of a new triple. Prescribe either \(I\) or \(S\) on each of its two ordered remaining points.
+The count divided by \(2D\) differs from the product of the two marginal probabilities by at most \(D^{-1/20}\) except with probability \(\exp(-D^{4/5})\), for sufficiently large \(D\).
+Indeed the mean error is \(O(\lambda)\) and a change costs \(O(\sum_{v\in\mathcal S_i}d(y,v)/D)\), giving \(V=O(\lambda)\).
+Use \eqref{eq:2} with moment \(\lceil D^{4/5}\rceil\) and Markov.
+The same estimate holds when the two \(S\) positions must belong to distinct centers, by \eqref{eq:11} for grouping changes and the \(O(\lambda)\) probability of a common center.
+Call these the count tests.
+On their success the unrestricted versions without grouping still hold with twice the tolerance after any single replacement by the pair bound.
+
+We explain the uniform counting rule used below. In an outward traversal, an unprescribed new triple entered at one point gives at most
+\(2D(1+O(D^{-1/20}))\) times a factor \(q\) per free point and \(c\) per new attachment to a matched center. At an attachment the center is forced and the two orders cost 2. Marked exceptions to any of the status tests at a bounded number of positions cost a bounded factor per exception by ignoring the test (or summing over both statuses and the remaining points directly). A prescribed new triple or a step with two points determined costs \(O(1)\) or \(O(\mu)\) in place of \(2D\), losing at most two status factors. A prescribed center has at most six orders and loses at most one status factor. These rules follow by sequential summation, dropping collision restrictions for upper bounds. Since \(s=O(X)\), the product of all uncharged relative factors is \(1+o(1)\). In particular ordinary rooted sums of \eqref{eq:9} with the root flag omitted are bounded, and center loads before correction are at most
+\begin{equation}\tag{12}\label{eq:12}
+  (1+o(1))\,3tq/(\ell c)<1/32.
+\end{equation}
+For this last count start at the given center with \(t\) positions and six orders, using \(2^{t-1}\) orders for the other centers, \((2D)^s\) choices and factors \(c^{t-1}q^\ell\).
+A specified new edge has weight \(O(1/D)\) by starting there with \(s\) positions and at most six orders.
+
+\paragraph{Prescribing positions.} Collapse each center to one node, keeping the leaves. The \(s\) inserted triples on these nodes have a tree as their vertex-edge incidence graph. Indeed the connectors give the path, and all remaining nodes are pendant leaves. The hypergraph has \(2s+1\) nodes. A pin prescribes a node's actual identity, including its position. Close a set of pins by adding the third node of every triple with two known nodes. Each such addition has at most \(O(\mu)\) possible identities since a pinned center has only three possible attachment points and a newly found center is forced. Branch over these possibilities when necessary.
+
+For a nonempty closed set let \(u,v\) be the numbers of leaf and center pins, \(a\) the number of complete triples, \(d\) the number of components including isolated pins in the forest of complete triples. Write
+\begin{equation}\tag{13}\label{eq:13}
+  j=u+v=2a+d,\qquad h=a+d-1=j-1-a.
+\end{equation}
+A pair closes with \(h=1\), a singleton has \(h=0\), and adding any new pin then closing raises \(h\) by exactly one.
+In fact each forced addition completes one triple.
+Two previously incomplete triples cannot both be completed by one addition to a closed set.
+More generally, during a cascade one can expose the newly affected triples outwards from the single added node.
+Removing that node splits its incident branches, and in each branch a reached triple previously had at most one known node.
+It either stops the propagation or adds exactly one node leading into disjoint further branches.
+This also proves that \(j\le2h+1\).
+
+\begin{lemma}[Weight of prescribed positions]\label{lem:pins}
+For \(h\ge1\) the initial weight through a specified closed set is at most
+\begin{equation}\tag{14}\label{eq:14}
+  X^{30(h+1)}D^{-h}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix the pinned centers' orders. Charge every complete triple by the two-point rule. Traverse from one component, treating already pinned centers as fixed.
+Each time another component is reached through an incomplete triple, the entry and a prescribed point give a saving.
+There are exactly \(d-1\) such arrivals, as seen by contracting each complete component in the incidence tree.
+Other incomplete triples are entered through a single point and no further prescribed node, so use the uncharged rule.
+Starting at an isolated leaf is allowed.
+Thus \(a+d-1\) factors \(O(\mu/D)\) suffice.
+Lost orders and status factors are at most \(C^{j+h+1}\) for a fixed \(C\), including the initial point.
+This proves \eqref{eq:14} even allowing \(K^j\) assignments to positions.
+In particular weights through any two distinct nodes are at most \(X^{100}\lambda\), also for one omitted root flag.
+A pair forces at most one more node at closure, and for the pair bound one may directly charge the one determined triple without specifying its third point.
+\end{proof}
+
+In a component with \(a_i\) complete triples and \(v_i>0\) centers there are \(v_i-1\) complete connectors, so \(a_i+v_i-1\le 3v_i\).
+Equality requires that all the center points are used, forcing the entire path including all arms.
+Otherwise \(a_i\le2v_i\).
+Consequently
+\begin{equation}\tag{15}\label{eq:15}
+  (u-1)_+\le f(h),\qquad
+   f(h)=\begin{cases}
+   0 & h=0,\\
+   \lfloor 3h/2\rfloor & 1\le h<s,\\
+   3t+2 & h=s.
+   \end{cases}
+\end{equation}
+Indeed the component has \(2a_i+1-v_i\le1+3a_i/2\) leaves in the proper case, also true for an isolated leaf.
+Sum and use \(d-1\le3(d-1)/2\).
+The increments of \(f\) are at least one.
+This count deals in particular with two fully prescribed ends separated by a partly prescribed gap.
+
+\subsubsection{Errors and deterministic matrices}\label{app:4.2}
+
+On ordinary coordinates, including all original points when freezing, let \(\mathbf e_y\) denote a coordinate vector and \(\mathbf{1}_E\) the incidence vector of \(E\). Use
+\[
+  \begin{gathered}
+   a_{ye}=\mathbf{1}_{y\in E}l_e I_{E\setminus\{y\}},\quad
+   r_y=\sum_e a_{ye}-1,\quad d_y'=I_y r_y,\\
+   B_y=\sum_e a_{ye}\mathbf{1}_E^T=(1+r_y)\mathbf e_y^T+L_y,\qquad L_{yy}=0.
+  \end{gathered}
+\]
+Let \(M=\operatorname{diag}(I)B=\sum_e l_e I_E\mathbf{1}_E\mathbf{1}_E^T\). It is symmetric.
+In selection take \(P=\sum_e w_e\mathbf{1}_E\mathbf{1}_E^T\), including ordinary singletons.
+Write \(A=P-\mathrm{Id}\), \(C=B-P\).
+In freezing put \(N_{xy}=d(x,y)/D\).
+With \(n_i\) the number of ordered pairs of distinct leaf positions at distance \(i\) measured in original triples of the uncollapsed tree, put
+\begin{equation}\tag{16}\label{eq:16}
+  P=\mathrm{Id}+\sum_i (n_i/\ell)(N/2)^i.
+\end{equation}
+This is the unrestricted counting matrix since a step to a specified other point has distribution \(N/2\).
+All distances are odd.
+The polynomial \(1+\sum_i(n_i/\ell)(u/2)^i\) at \(u=-1\) vanishes.
+Indeed from a fixed leaf assign value 1 there and multiply by \(-1/2\) at each outward step.
+Each original triple sums to zero, hence so do all leaves by subtracting the center sums from the inserted sums.
+The derivative on the real line is at least \(n_1/(2\ell)=(t+2)/\ell\ge1/3\). As
+\(\mathrm{Id}+N=D^{-1}\sum_f\mathbf{1}_f\mathbf{1}_f^T\) has spectrum in \([0,3]\), this proves \(\mathrm{Id}+N\preceq3P\). In either case \(0\preceq P\preceq\ell\,\mathrm{Id}\) by the row sums and positivity. \(A\) is entrywise nonnegative with entries at most \(K\lambda\) by the stochastic walk bound or selection pair weights. Its diagonal may be nonzero at freezing.
+
+Put \(\Lambda=\lambda\) in selection and \(\Lambda=D^{1/100}\lambda\) at freezing. Equations \eqref{eq:7}--\eqref{eq:10} and the malformed fraction give
+\begin{equation}\tag{17}\label{eq:17}
+  \begin{gathered}
+   \mathbb E d'=0,\qquad |\mathbb E r_y|+\|\mathbb E C_y\|_1\le X^{10}\Lambda,\\
+   \|\mathbb E M-qP\|_{\infty\to\infty}\le X^{10}\lambda.
+  \end{gathered}
+\end{equation}
+For the first assertion the full mean per label is exactly \(qw_e\) or \(q/H_0\), with the missing mass supplemented.
+Omitting the root changes the corresponding unscaled means by relative \(O(K^4\lambda)\) or \(C^{O(t+1)}\lambda\).
+For the last assertion only the omitted malformed labels and their replacement by singletons contribute.
+On count success, \(B\) has absolute row and column sums at most \(X^{10}\), \(L\) entries at most \(X^{100}\lambda\), by the traversal, bounding columns by allowing one extra omitted flag.
+In selection the same bounds hold always by \eqref{eq:7}.
+
+\subsubsection{Local conventions and energy}\label{app:4.3}
+
+The following quantitative conventions apply through Section~\ref{app:7}. In this part \(l\) (lowercase \(l\)) is a scalar controlling the filter, whereas \(\ell\) is the number of leaves. Take
+\begin{equation}\tag{18}\label{eq:18}
+  \begin{gathered}
+   R\in\mathbb Z,\qquad X^2\le R\le 2D^{1/3},\\
+   m=\lceil R X^6\rceil,\qquad J=\lceil X\rceil,\qquad
+   l=\sqrt\lambda+R^2\lambda,\qquad m l\le X^{-40000}.
+  \end{gathered}
+\end{equation}
+In freezing we also have \(R\ge D^{3/10}\). We will use moments through \(m X^6\). All estimates are on a fixed local calculation.
+More precisely balls of radius \(O((J+3)K(R+3)+H)\), including any fixed multiple and a fixed margin for resamplings, contain \(\exp(O(X^3R))=\exp(o(m))\) trials, labels and coordinates.
+This follows by traversal from an index with at most \((2D)^{s+t}\) choices times a polynomial in \(D,K\), and the degree bound on the index graph.
+A maximum over this many variables costs at most 2 in any moment at least \(m\).
+We use also the following consequence of \eqref{eq:1}.
+If the sum of expected absolute changes of a scalar is at most \(a_0\), the sum of their \(p/(p-1)\)-norms is at most
+\begin{equation}\tag{19}\label{eq:19}
+  \big(\#\text{trials}\big)^{1/p} a_0^{1-1/p} b_0^{1/p}
+\end{equation}
+when changes are bounded by \(b_0\). This follows by interpolation and H\"older. We may include sums over coordinates of a row in this formula.
+For bounded row change sums up to powers of \(X\), or for \(a_0\) a constant times a nonzero availability probability, there is at most a factor 2 on the indicated upper bound for \(p\ge m\).
+Indeed \(\log b_0=O(X^2)\) suffices, and \eqref{eq:7}, \eqref{eq:8} bound the inverse probabilities by \(\exp(O(X^2))\).
+
+In local moment calculations count failure at freezing can be discarded with additive error \(\exp(-D^{2/5})\).
+Here and below this means bounding the contribution of this event to the norms, never conditioning the trials.
+Its probability in the whole ball is at most \(\exp(-D^{4/5}/2)\).
+Without count success the same upper traversals with statuses ignored cost at most \(C^{O(t+1)}\) extra, and any fixed number of shifted trials obeys the crude bounds.
+Even products of \(O(J+1)\) local sums, polynomial matrices of degree \(O(R)\) and gradients in this proof have crude bounds \(\exp(O((R+1)X^{10}))\).
+Each sum has at most the local number of terms, deterministic multipliers have polynomial operator norm or row sums bounded by the local dimension times that norm, and the centered iterations use at most \(O(J+1)\) successive linear operations with such factors.
+The same bounds follow by induction for their deterministic conditional averages.
+Nonlocal spectral factors used only in estimates have operator norms \(O(X^{10}(R+1)^2)\) and are applied to local vectors or matrices of local rank.
+The crude bound times \(\exp(-D^{4/5}/(2m X^6))\) is below \(\exp(-D^{2/5})\), since \(4/5-1/3>2/5>1/3\).
+This also covers the sum of a local number of replacement errors.
+
+Define a matrix \(H_1\) with blocks \(P^{1/2},\lambda\,\mathrm{Id}\) and \(\sqrt{c'_f}\mathbf{1}_{f^\circ}\) for edges local to the calculation.
+Here \(f^\circ\) is the ordinary part in selection and the entire triple in freezing.
+Include all such edges in a ball enlarged to contain every original triple of the labels being tested and all possible changed outputs touching the supports.
+Put \(\mathcal E(b)=\|H_1^T b\|^2\), \(b(E)=\sum_{y\in E}b_y\).
+The deterministic blocks are unrestricted.
+We have \(\|H_1\|\le X^{10}\) by vertex sums, and \(\mathbb E H_1H_1^T\preceq O(P+\lambda^2\mathrm{Id})\) by \eqref{eq:16} and the layer weights.
+This latter comparison uses the fixed number of freezing layers.
+
+We will need an energy estimate in which each entire changed label contributes the square of its sum against a test vector.
+This form retains cancellation when the incidence matrix has small eigenvalues.
+
+\begin{lemma}[Resampling energy]\label{lem:energy}
+The following bounds are pointwise on success of the count tests. Write \(K_{iy}=\sum_e|\delta_i a_{ye}|\) and \(m_e=l_e I_E\).
+For any region of rows, use all labels there, with a margin as above.
+With \(U=X^{200}\),
+\begin{equation}\tag{20}\label{eq:20}
+  \begin{aligned}
+   &K_{iy}\le U\lambda,\qquad \sum_y K_{iy}\le U,\qquad
+   \sum_i\mathbb E_i'K_{iy}\le U,\qquad \sum_e|\delta_i m_e|\le U,\\
+   &\sum_i\mathbb E_i'\sum_{y,e}|\delta_i a_{ye}|\, b(E)^2
+   +\sum_i\mathbb E_i'\sum_e|\delta_i m_e|\, b(E)^2
+   \le U\mathcal E(b),\\
+   &\|\delta_i d'\|_1\le U,\qquad
+   \|b^T\nabla d'\|_2\le U\|H_1^T b\|.
+  \end{aligned}
+\end{equation}
+The second sum in the middle line is over real labels and selection singletons only. In the last line \(b\) is supported on the region and the individual change may be restricted there.
+In bounds on whole edge sums \(b\) can be arbitrary.
+All such tests may use columns chosen at the starting outcome.
+\end{lemma}
+
+\begin{proof}
+In selection each changed flag other than the omitted root costs a pair weight there, and the sum over roots costs at most \(2K\) per changed flag. Summed rates use \eqref{eq:11} on each label and \(l_e\le2w_e\). This proves the first two lines via the Gram formula. At freezing one changed center or free flag in an old or new nonzero term costs a pair weight with the omitted root, and bounded total weight times \(O(K)\) over roots, by Section~\ref{app:4.1} including single replacements. For the summed rates we spell out how to avoid raising a bound on the vertex sums of \(c'_f\) to the path length.
+
+Root the construction at the omitted leaf to bound a row, or at a specified center or new edge to bound its aggregate coefficient.
+Order all free tests and matched-triple tests outwards, finishing the tests at \emph{both} newly exposed points of an inserted edge before proceeding to any further inserted edge.
+Expose the identity and order of any reached center at that same step.
+This order ensures that at a cut between two tests there is at most one partly tested inserted edge, even with many unfinished subtrees.
+For a fixed labelled tree with test indicators \(b_1,\ldots,b_n\) and their new values \(b'_j\), use
+\[
+  \left|\prod b'_j-\prod b_j\right|
+      \le\sum_j \left(\prod_{k<j}b_k\right)|b_j'-b_j|\left(\prod_{k>j}b'_k\right).
+\]
+After a replacement the new traversal counts still have the upper bounds of Section~\ref{app:4.1}, since the flags at constantly many points change.
+On the unique partly tested triple one may lose the constant status factors.
+If its other point is an attachment to an unexposed center, sum over the at most one center there in the new matching and its two orders, without insisting on any additional factor \(c\).
+Sum all completions after the distinguished test first, retaining the uniform upper bound independent of the replacement.
+Then sum the change rate by \eqref{eq:11} against the preceding old factors.
+A center is queried when its attachment is reached, before ordering its other positions.
+At the distinguished test use the bounded vertex sum of \(c'_f\) at that attachment, using \eqref{eq:11}.
+A step with two queried positions may lose both constant status factors.
+If several already exposed branches remain, their number of uncharged steps in total is at most \(s\).
+Thus the total loss is \(O(K)\) for the location, times fixed constants.
+
+For a fixed center as traversal root its own factor is charged by \(c'_f\) whether changed or old.
+For a fixed new edge as root one loses its \(D\) choices.
+An omitted free root need never be tested.
+This proves the bounded summed row rate.
+It gives coefficients at most \(O(K^4/D)\) for a given new edge and \(O(K^4 c'_f)\) for a given center when summing over all distinguished leaves. Now use
+\[
+  b(E)=\sum_{\text{new }g} b(g)-\sum_{\text{centers }f} b(f)
+\]
+and Cauchy--Schwarz with \(s+t\) terms to prove the middle line via \eqref{eq:16}. In this traversal for a fixed edge one sums only over valid labels, dropping restrictions after taking the absolute differences.
+No choices of future labels are conditioned on a random matching law.
+
+Finally \(b^Td'=\sum m_e b(E)-\sum I_y b_y\). For the first term use weighted Cauchy--Schwarz and the first two lines.
+Artificial singletons of weight \(O(K^2\lambda)\) contribute at most \(O(K^4\lambda^2)\|b\|^2\) in summed squares by \eqref{eq:11}, and have zero omitted-root change.
+The second term changes by signed \emph{whole output edges}, so \eqref{eq:11} gives the required energy.
+The absolute change bound follows from the first line and \eqref{eq:11}.
+The same argument gives, for any local subset of labels,
+\begin{equation}\tag{21}\label{eq:21}
+  \sum_{\text{subset}}m_e b(E)^2\le U\mathcal E(b)
+      +O(K^2\lambda)\|b\|^2,
+\end{equation}
+by the rooted counts with no changed status. The last term is only for artificial singletons.
+\end{proof}
+
+\subsection{Repeated correction in the incidence directions}\label{app:5}
+
+\subsubsection{Filter and localized operators}\label{app:5.1}
+
+The operator used to correct degrees should approximate an inverse away from zero and depend only on a bounded neighborhood.
+A polynomial in \(P\) gives locality.
+We will control the residual after multiplication by \(\sqrt{P}\), which is the scale supplied by Lemma~\ref{lem:energy}.
+
+For \(0\le u\le\ell\) let \(\cos\phi=1-2u/\ell,\ 0\le\phi\le\pi\), and put
+\[
+  \begin{gathered}
+   h_R(u)=\frac{1+2\sum_{i=1}^R\cos(i\phi)}{2R+1},\qquad
+   g(u)=\frac{1-h_R(u)}u,\\
+   T=g(P)A,\qquad S_0=|T|^{1/2}.
+  \end{gathered}
+\]
+Here absolute value is spectral. The cosine recurrence and \(h_R(0)=1\) give polynomials of degrees \(R,R-1\), so \(T\) is local.
+The geometric sum gives
+\((2R+1)h_R=\sin((R+1/2)\phi)/\sin(\phi/2)\), hence
+\(|h_R|\le1,\ \sqrt u\,|h_R|\le\sqrt\ell/(2R+1)\).
+Differentiating the cosine sum and using \(|\sin(i\phi)|\le i|\sin\phi|\) gives \(|h_R'|\le O(R^2)\), whence \(|g|\le O(\min(R^2,1/u))\).
+On \([1/2,3/2]\) the quotient of sines gives \(|h_R'|+|g'|=O(\ell^2)\), using \(\sin(\phi/2)=\sqrt{u/\ell}\).
+The divided differences from 1 of \(h_R,g\) are thus \(O(\ell^2),O(\ell^2R^2)\), by using the suprema outside this interval.
+For a function \(f\) here write \(f(P)A=f(1)A+A f[1,P] A\), using that divided difference.
+Since \(\|A_y\|_2\le K\sqrt\lambda\), the following table bounds rows \(b^T\) up to a factor \(X^{10}\).
+\begin{equation}\tag{22}\label{eq:22}
+  \begin{array}{c|ccc}
+   &\|b\|&\sqrt{b^TPb}&\|b\|_\infty\\ \hline
+   h_R(P)A&\sqrt\lambda&\sqrt\lambda/R&\lambda\\
+   T&R^2\sqrt\lambda&R\sqrt\lambda&R^2\lambda\\
+   PT&\sqrt\lambda&\sqrt\lambda&\lambda
+  \end{array}
+\end{equation}
+The middle column uses commutation, the spectral bounds and \(PT=(1-h_R(P))A\). Also
+\begin{equation}\tag{23}\label{eq:23}
+  \|S_0\|\le X^{10}R,\quad \|S_0P^{1/2}\|\le X^{10},\quad
+      \max_y\|S_0\mathbf e_y\|\le X^{10}\sqrt l.
+\end{equation}
+Indeed \(|(u-1)g(u)|\le C(|u-1|+R^2(u-1)^2)\) by splitting at \(1/2\), and \(|A|_{yy}\le\|A_y\|_2\).
+The square root need never be evaluated in a test.
+
+Write \(D_0=\mathbb E M-qP\), \(\Delta=M-\mathbb E M\). Keeping the deterministic bias \(D_0\) outside the inverse iteration is important.
+In operator estimates use a local version \(\Delta_b\) that agrees on all rows in the required ball.
+Include the full matrices \(m_e\mathbf{1}_E\mathbf{1}_E^T\) of every label meeting that ball, and subtract their expectations.
+The analogous local version of \(d'\) uses all the same whole label vectors and, for \(-I\), a constant plus the ordinary incidence vectors of all local output edges (including protected edges).
+Subtracting expectations makes it centered without affecting prescribed rows.
+At later iterations we likewise include full label vectors before localization.
+In each application the local version agrees on a ball enlarged by at least the support radius of the preceding polynomial.
+When a row of \(T\) or \(PT\) is applied, its result and every replacement there are exactly the global ones.
+This construction avoids cutting changed edges at a boundary.
+
+\begin{lemma}[Localized operator estimates]\label{lem:operators}
+The following estimates hold for moments \(m\le p\le m X^5\), also for local maxima of these quantities (one common enlarged block can be used for a whole ball).
+In the last inequality \(b\) is deterministic.
+\begin{equation}\tag{24}\label{eq:24}
+  \begin{aligned}
+   &[S_0 H_1]_p\le X^{60},\\
+   &[S_0\Delta_b S_0]_p\le X^{500}\sqrt{m l},\qquad
+   [\Delta_b S_0]_p\le X^{500},\\
+   &[\,\|b^T\Delta_b S_0\|\,]_p\\
+   &\hspace{2em}\le X^{500}\sqrt{m l}
+   \left(\sqrt{b^TPb}+\lambda\|b\|+\sqrt m\,\|b\|_\infty\right).
+  \end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the first line dominate the qualifying marks by all marks. Apply \eqref{eq:6} to \(S_0\mathbf{1}_{f^\circ}\) using \eqref{eq:23}, squared lengths at most \(X^{24}l\), the expectation bound for \(H_1\) valid also with all marks, and dimension at most the number of local columns.
+The deterministic blocks obey the same bound by \eqref{eq:23}.
+The dimension and moment assumptions follow from Section~\ref{app:4.3} and \eqref{eq:18}.
+For the second line observe that
+\begin{equation}\tag{25}\label{eq:25}
+  \sum_i\mathbb E_i'(S_0\delta_i M_b S_0)^2
+      \preceq X^{450} l\, S_0 H_1 H_1^T S_0
+\end{equation}
+on count success, with \(M_b\) the indicated sum of full local matrices. In fact for a vector \(v\) bound the squared norm of the change applied to \(v\) by Cauchy--Schwarz with total change from \eqref{eq:20}, maximum squared length \(\|S_0\mathbf{1}_E\|^2\le X^{24}l\), and the changed-weight sum testing \(b=S_0v\) in \eqref{eq:20}.
+For artificial singletons use their squared rate bound separately, applying Cauchy--Schwarz over at most constantly many changed vertices.
+Equation~\eqref{eq:5} now gives the centered estimate.
+For \(\Delta_b S_0\) use \eqref{eq:21} and Cauchy--Schwarz on the positive matrix, whose ordinary norm is bounded by \(X^{20}\) on count success.
+The expected local sum is dominated by \(\mathbb E M\preceq qP+X^{10}\lambda\,\mathrm{Id}\).
+Thus the extra terms of size \(O(X^{30}R^2\lambda)\) in squared norms are harmless.
+For the last inequality use the same proof as \eqref{eq:25} but test directly with \(b\) in place of \(S_0v\).
+The summed squared vector changes are at most \(X^{450}l\mathcal E(b)\).
+Apply \eqref{eq:2} to the centered vector and use
+\[
+  [\,\|H_1^T b\|\,]_p\le X^{30}
+      (\sqrt{b^TPb}+\lambda\|b\|+\sqrt m\,\|b\|_\infty)
+\]
+by \eqref{eq:4} on the raw mark squares with coefficients at most \(K^2\|b\|_\infty^2\). This proves \eqref{eq:24} with negligible exceptional costs as in Section~\ref{app:4.3}.
+\end{proof}
+
+\subsubsection{Centered iteration}\label{app:5.2}
+
+The potential below is computed from the same trials that decide availability. We subtract its conditional mean on each available label, so that the next error is centered even after the local restriction.
+
+Put \(d_0=d'\). For \(0\le j<J\) define successively
+\begin{equation}\tag{26}\label{eq:26}
+  \begin{aligned}
+   z_j&=T d_j/q,\qquad k_{je}=\mathbb E[z_j(E)\mid e\text{ available}],\\
+   k_{jy}^*&=\sum_e a_{ye} k_{je},\qquad F_j=Cz_j-k_j^*,\\
+   d_{j+1}&=\Delta z_j-\sum_e m_e k_{je}\mathbf{1}_E\\
+   &=\operatorname{diag}(I)F_j+
+      (\operatorname{diag}(I)-q\,\mathrm{Id})Pz_j-D_0 z_j.
+  \end{aligned}
+\end{equation}
+These are unconditional expectations in the current product space with input fixed. Every \(d_j,z_j\) has mean zero.
+Indeed the terms \(m_e(z_j(E)-k_{je})\) have mean zero label by label and \(\mathbb E[(qP+D_0)z_j]=0\).
+The local version of \(d_{j+1}\) is \(\Delta_b z_j-\sum_{e\ {\mathrm{local}}}m_e k_{je}\mathbf{1}_E\), with the same labels in both terms.
+It is centered by the same calculation.
+It agrees on the required rows by \eqref{eq:26}.
+All local derivatives below refer to this version.
+We give details of the iteration bounds, since an uncontrolled high power of an inverse would change the exponent.
+
+\begin{lemma}[Centered iteration]\label{lem:iteration}
+Let \(p_j=(20+10(J-j))m\), \(a_j=X^{-100j}\), and denote gradients of local versions by \(\nabla d_j\).
+A single change below means the maximum over individual replacements (zero-probability trials may be dropped).
+For every required local block we have
+\begin{equation}\tag{27}\label{eq:27}
+  \begin{aligned}[c]
+   [\,\|S_0\nabla d_j\|\,]_{p_j}&\le X^{1000}a_j,\\[2pt]
+   [\,\max_i\|S_0\delta_i d_j\|\,]_{p_j}&\le X^{1000}\sqrt l\,a_j,\\[2pt]
+   [\max_y |z_{jy}|]_{p_j}&\le X^{2000}R\sqrt{m\lambda}\,a_j,\\[2pt]
+   [\max_{i,y}|\delta_i z_{jy}|]_{p_j}&\le X^{1100} l\,a_j,\\[2pt]
+   [\max_y |(Pz_j)_y|]_{p_j}&\le X^{2000}\sqrt{m\lambda}\,a_j,\\[2pt]
+   [\max_{i,y}|(\delta_i Pz_j)_y|]_{p_j}
+   &\le X^{2000}(\lambda+\sqrt{\lambda l})a_j,\\[2pt]
+   [\max_y |(h_R(P)A d_j)_y|]_{p_j}
+   &\le X^{2000}(\sqrt{m\lambda}/R+m\lambda)a_j,\\[2pt]
+   \max_e|k_{je}|&\le X^{1200} l\,a_j.
+  \end{aligned}
+\end{equation}
+Use only the first two bounds at \(J\), and define \(z_J=T d_J/q\) if needed for estimates.
+\end{lemma}
+
+\begin{proof}
+The first two bounds for \(d_0\) follow from \eqref{eq:20}, \eqref{eq:23}, \eqref{eq:24} applied to the localized whole vectors. Those resampling estimates for \(d_0\) hold also for the local version because whole labels and whole outputs were included. For deterministic \(b\), its tested gradient satisfies
+\begin{equation}\tag{28}\label{eq:28}
+  [\,\|b^T\nabla d_j\|\,]_{p_j}\le
+   X^{1800}a_j\left(\sqrt{b^TPb}+\lambda\|b\|+\sqrt m\,\|b\|_\infty\right).
+\end{equation}
+At zero this follows from \eqref{eq:20}, \eqref{eq:4}. Applying \eqref{eq:2} and \eqref{eq:22} to \eqref{eq:28} gives the three scalar moment estimates since
+\(R\sqrt\lambda,\ R\lambda,\ R\sqrt{m\lambda}\le1\).
+Testing with a coordinate also gives
+\begin{equation}\tag{29}\label{eq:29}
+  [\max_y|d_{Jy}|]_{p_J}\le X^{1900} m a_J\le D^{-10}.
+\end{equation}
+The change estimate for \(z_j\) follows from \(T=S_0\,\operatorname{sgn}(T)S_0\) and \eqref{eq:23}.
+For \(k_{je}\) apply \eqref{eq:1}, \eqref{eq:19} with the availability indicator and \(z_j(E)\).
+Loss of availability on a successful label has total conditional rate \(O(K)\) by \eqref{eq:11}, including center status.
+Exchangeability doubles this bound times its probability for the unconditional absolute sum.
+Division by this probability gives the claimed bound even in freezing.
+For \(Pz_0\) use the entry bound of \(PT\) and \eqref{eq:20}.
+
+To verify propagation, write each change as
+\begin{equation}\tag{30}\label{eq:30}
+  \delta_i d_{j+1}=\Delta_b\delta_i z_j+
+      \sum_{e\ {\mathrm{local}}}\delta_i m_e\,\mathbf{1}_E
+      (z_j^i(E)-k_{je}).
+\end{equation}
+Only the needed coordinates of \(\delta_i z_j\) enter, so use the preceding enlarged local version for them. Define
+\(Z_j=K(\max |z_{jy}|+\max|\delta_i z_{jy}|)+\max_e|k_{je}|\)
+on this region. Its \(p_j\)-norm is at most \(X^{2100}\sqrt{m l}\,a_j\). In the second term the array of columns tested at \(b\) has norm at most
+\(X^{300} Z_j\|H_1^T b\|\) by \eqref{eq:20}, Cauchy--Schwarz and the artificial singleton rule. Its individual columns have absolute sum at most \(X^{200}Z_j\). After multiplication by \(S_0\), use \eqref{eq:24} for the array and \eqref{eq:23} for the individual changes.
+
+In the first term after multiplication by \(S_0\) the operator on the preceding array or individual vector \(S_0\delta_i d_j\) costs at most \(q^{-1}\|S_0\Delta_b S_0\|\).
+This proves the first two bounds of \eqref{eq:27} at \(j+1\).
+After extracting \(\sqrt l\) for individual changes the upper bound is \(X^{3000}\sqrt{m l}\,a_j\), smaller than \(a_{j+1}\).
+Testing \eqref{eq:30} with deterministic \(b\) instead uses the last bound of \eqref{eq:24} and the bound on \(H_1^Tb\) there.
+It gives \eqref{eq:28} at \(j+1\) with the same \(X^{3000}\sqrt{ml}\,a_j\) times the parenthesis.
+For an individual change of \(Pz_{j+1}\) the second term uses the entry bound \(X^{10}\lambda\) of \(PT\).
+The first uses the Euclidean row bound \(X^{10}\sqrt\lambda\) of \(PT\), the ordinary operator bound on \(\Delta_b S_0\) and the preceding individual bound \(X^{1000}\sqrt l\,a_j\).
+This gives the sixth estimate of \eqref{eq:27} since \(a_j=X^{100}a_{j+1}\).
+
+Products in these estimates use H\"older with moments \(p_j\) and at most \(m X^4\) for the factors from \eqref{eq:24}, since \(1/p_{j+1}-1/p_j=10m/(p_j p_{j+1})\).
+Only one preceding random array or \(Z_j\) occurs in each product.
+This closes the induction.
+The contraction thus requires control of \(mR^2\lambda\) and \(m\sqrt{\lambda}\).
+\end{proof}
+
+\subsection{Products in a row}\label{app:6}
+
+Put \(\epsilon=\sqrt{m\lambda}\), \(E_* =m\lambda+\sqrt{\lambda l}\). Note \(l\le2\epsilon\) by \eqref{eq:18} and \(m\ge R\), and \(\sqrt{ml}\le X^{-20000}\).
+At freezing \(\Lambda\le m\lambda\), and \(\Lambda\sqrt\lambda\le\lambda\).
+The next estimate is the step at which the correlation of a row with the iterated correction matters.
+
+\begin{lemma}[Row products]\label{lem:rows}
+For each root \(x\), with \(G_y=L_{xy}-A_{xy}I_y/q\),
+\begin{equation}\tag{31}\label{eq:31}
+  \begin{aligned}[c]
+   [r_x]_m,\ [F_{jx}]_m &\le X^{5000}\epsilon,\\[2pt]
+   [G r]_m,\ [G F_j]_m &\le X^{9000} E_*,\\[2pt]
+   [\,(A(\operatorname{diag}(I)-q\,\mathrm{Id})Pz_j)_x\,]_m
+   &\le X^{9000} E_*.
+  \end{aligned}
+\end{equation}
+Here \(G\) is a row.
+\end{lemma}
+
+The following proof keeps track of dependence between the row and the entire iteration. We specify intermediate estimates with powers generously rounded up.
+All sums of squared changes below include \(\mathbb E_i'\).
+Maxima are local.
+For any one fixed \(j\), \eqref{eq:27} is available through \(20m\).
+
+\paragraph{Single rows and the first products.}
+By \eqref{eq:11}, \eqref{eq:17} and \eqref{eq:20},
+\begin{equation}\tag{32}\label{eq:32}
+  \begin{gathered}
+   \|G\|_1\le X^{30},\quad \|G\|_\infty\le X^{110}\lambda,\quad
+   \|\mathbb E G\|_1\le X^{20}\Lambda,\\
+   \|\delta_i G\|_1\le X^{220}\lambda,\qquad
+   \sum_i\mathbb E_i'\|\delta_i G\|_1\le X^{220}.
+  \end{gathered}
+\end{equation}
+As before, pointwise bounds are on count success. Equation~\eqref{eq:2} gives \([r_y]_{10m}\le X^{300}\epsilon\).
+Applying it to the Hilbert row \(C_y S_0\), using \eqref{eq:17}, \eqref{eq:20}, \eqref{eq:23}, gives
+\begin{equation}\tag{33}\label{eq:33}
+  [\,\|C_y S_0\|\,]_{10m}\le X^{400}\epsilon\sqrt l.
+\end{equation}
+Indeed a change has norm at most \(X^{12}\sqrt l K_{iy}\), with squared sum at most \(X^{424}l\lambda\).
+The same argument for \(k_j^*\) gives
+\([k_{jy}^*-\mathbb E k_{jy}^*]_{10m}\le X^{1600}l\epsilon\).
+
+Fix \(z=z_j\). For \(C_y z\) the row change with the new column costs at most \(K_{iy} K \max |z^i|\).
+The change of \(z\) against the old row has gradient norm at most \(q^{-1}\|C_y S_0\|\|S_0\nabla d_j\|\).
+The first term in square root of summed squares has \(5m\)-norm at most \(X^{300}\sqrt\lambda\), since \([\max|z^i|]_{10m}\le1\) by \eqref{eq:27}.
+The second is at most \(X^{1500}\epsilon\sqrt l\le\sqrt\lambda\).
+Thus \eqref{eq:2} bounds centered \(F_{jy}\) by \(X^{2000}\epsilon\) at \(5m\).
+For the mean, \eqref{eq:26} gives \(\mathbb E I_y F_{jy}=-\mathbb E(I_y-q)(Pz)_y\), of absolute value at most \(X^{2000}\epsilon\).
+Use the centered estimate and \(q>1/200\) to get the first line of \eqref{eq:31}, also at \(5m\).
+For individual changes of \(C_y z\) use \eqref{eq:33}, the individual \(S_0\delta_i d_j\) bound and \eqref{eq:20}, to get
+\begin{equation}\tag{34}\label{eq:34}
+  [\max_i |\delta_i(C_y z)|]_{5m}
+      \le X^{1600}(\lambda+\epsilon l)\le X^{1602}m\lambda.
+\end{equation}
+
+We first dispose of two simpler products. The \(Gk_j^*\) term has size at most \(X^{2000}m\lambda\) in \(m\)-norm.
+For the centered column use its preceding estimate with \eqref{eq:32}.
+For the deterministic mean column use its sup bound \(X^{1300}l\), \eqref{eq:32}, \eqref{eq:2} and \(\Lambda l\le 2m\lambda\).
+For the last product in \eqref{eq:31} let \(W_y=A_{xy}(I_y-q)\).
+This row has zero mean and the change and size bounds of \eqref{eq:32}.
+Its product with \(Pz\) has mean bounded by \(X^{2400}E_*\) by \eqref{eq:1}, \eqref{eq:19}, \eqref{eq:27} on the individual changes. Also
+\[
+  [\,\|W PT\|\,]_{5m}\le X^{400}\sqrt m\,\lambda
+\]
+by \eqref{eq:2}, \eqref{eq:22}, \eqref{eq:32} and zero mean. In changing \(Pz\) with \(W\) fixed we need an ordinary operator bound on \(\nabla d_j\), which is at most \(X^{4000}\) in \(10m\)-norm.
+For \(d_0\) use \eqref{eq:20}, and for \eqref{eq:30} use \(\Delta_b S_0,\ H_1\) in ordinary norm and \eqref{eq:27}.
+Thus this part costs \(X^{4500}\sqrt m\,\lambda\) in gradient norm at \(2m\).
+Changing \(W\) against the new \(Pz\) costs at most \(X^{2500}\sqrt\lambda(\epsilon+E_*)\) by \eqref{eq:27}, \eqref{eq:32}.
+Equation~\eqref{eq:2} proves the required bound.
+
+\subsubsection{A product with a differentiated row}\label{app:6.1}
+
+For the remaining products we give the detailed row argument. We use either the exact \(B\) in selection or a tree sum \(\bar B\) in freezing.
+In selection write \(\bar B=B\).
+In freezing construct \(\bar B_y b\) as follows, for scalar or Hilbert columns \(b\).
+Grow from each possible leaf position with the root untested.
+Use weight \(1/F_0\), test every other leaf, require the centers in \(M_0\), and drop \emph{all} distinctness tests.
+Multiply by the sum of \(b\) on the leaf positions with repetitions.
+Ignore the artificial singleton.
+With \(\bar C=\bar B-P\),
+\begin{equation}\tag{35}\label{eq:35}
+  [\max_y\|\bar B_y-B_y\|_1]_{10m}\le X^{100}m\lambda.
+\end{equation}
+To check this, \eqref{eq:9} and the artificial mass cost \(O(X^{10}\Lambda)\). An inserted edge hitting an earlier point other than its entry, including points of exposed centers, costs \(O(K\lambda)\) in a normalized step.
+A newly found center cannot meet other free leaves.
+Avoid also the at most three points of the matched triple of the omitted root, if any, at later attachments.
+A repeat of a matched center must hit its points.
+Two simultaneous attachments to the same center are possible only on the first triple when rooted at a connector leaf.
+Their number for root \(y\) is at most
+\(\sum_{(y,a,b)}\sum_{f\supset\{a,b\},j'} Z_{fj'}\), counting ordered triples. This independent sum has coefficients and mean \(O_H(\mu)\), so its \(10m\)-norm is \(O_H(m\mu)\) by \eqref{eq:4}. Divide by \(2D\). All other completions have the uniform upper count of Section~\ref{app:4.1} even after a first collision because the unrestricted traversal just multiplies upper factors. This proves \eqref{eq:35}. It also holds at singly changed outcomes with the same bound on the maximum, since the coincidence count changes by \(O_H(\mu)\). We have \(m\lambda\le\epsilon\), so \eqref{eq:33} holds for \(\bar C_y S_0\) with \(X^{410}\) in place of \(X^{400}\). Bounds for \(\bar C_y z\) and its individual changes needed below follow from \eqref{eq:34}, \eqref{eq:35} and the bounded moments of \(\max |z^i|\), with error \(X^{2200}m\lambda\). In particular \(\max|\bar C_y z|\) has \(4m\)-norm at most \(X^{5100}\epsilon\), including the \(k_j^*\) term.
+
+We need a bound on the part changing \(\bar B\) with a column \(b\) held at the original outcome.
+The three choices of \(b\) are \(\mathbf{1}\), the rows of \(S_0\) as Hilbert values, or \(z\).
+For deterministic columns with sup norm \(b_*\), we prove
+\begin{equation}\tag{36}\label{eq:36}
+  \left[\left(\sum_i\mathbb E_i'\|G(\delta_i\bar B)b\|^2\right)^{1/2}\right]_{4m}
+      \le X^{2000}\sqrt m\,\lambda b_*.
+\end{equation}
+For \(z\) the analogous \(2m\)-bound is \(X^{5500}\sqrt m\,\lambda\). We describe the common calculation with explicit coefficient estimates.
+
+In selection differentiate the multilinear flag formula for \(B_y b\), including center flags.
+Denote the derivative in flag \(a\) by \(Y_{ya}(b)\).
+Each term has the weight of a label through \(y,a\) times a bounded inverse factor and the linear sum \(b(E)\), times other flags.
+Let \(T_{yau}\) bound the absolute coefficient norm (for column sup norm one) of terms involving also flag \(u\).
+Counting pairs and using the rank,
+\begin{equation}\tag{37}\label{eq:37}
+  \sum_{a,u} T_{yau}\le X^{10},\qquad
+      \sum_y T_{yau},\ \sum_a T_{yau},\ \sum_u T_{yau}\le X^{10}\lambda.
+\end{equation}
+Here each single sum fixes the other two indices. The absolute coefficient norm of \(Y_{ya}\) itself is at most \(X^{10}\lambda\), with row sum at most \(X^{10}\).
+Interpolate the changed flags one by one.
+In \(G(\delta_i\bar B)b\) the terms using the original derivatives are signed coordinates of \(GY(b)\) at the changed flags.
+The error costs at most
+\(\|b\|_\infty\sum_{a,u\in\mathcal S_i}\sum_y |G_y|T_{yau}\).
+For \(D_{au}=\sum_y |G_y| T_{yau}\) the maximum is at most \(X^{130}\lambda^2\), total at most \(X^{50}\).
+Thus its squared sum is at most \(X^{180}\lambda^2\).
+By \eqref{eq:11} the error in gradient norm is at most \(X^{110}\lambda\|b\|_\infty\).
+The leading cost is at most \(X^{5}\|GY(b)\|_2\), where the norm sums Hilbert squares over \(a\).
+The same calculation gives
+\begin{equation}\tag{38}\label{eq:38}
+  \begin{gathered}
+   \|\delta_iY_y\|_{\mathrm{row}}\le X^{20}\lambda,\\
+   \left(\sum_i\mathbb E_i'\sum_a
+   \left\|\sum_y G_y(\delta_iY_{ya})b\right\|^2\right)^{1/2}
+   \le X^{120}\lambda\|b\|_\infty.
+  \end{gathered}
+\end{equation}
+Here the row norm sums absolute coefficient norms, and \(\delta_iY\) changes the operator only.
+The last bound even allows a different input column per replacement with a common sup bound, by the same \(D_{au}\) majorant.
+
+In freezing we justify a corresponding representation, including changes of the matching itself.
+For each rooted branch store a scalar sum and a linear sum carrying \(b\) at one descendant leaf, summing over all choices of that leaf.
+Normalize each branch by its unrestricted main factors.
+A terminal free test has values \(I_a/q, I_a b_a/q\).
+At a center attachment take the average over the two orders of the remaining points of its matched triple and multiply by its status \(S_a/c\), using zero for absence.
+At an entered inserted triple take
+\[
+  Q_y(F,H)=(2D)^{-1}\sum_{(y,a,u)} F_a H_u.
+\]
+Products combine scalar values by multiplication and linear values by the product rule, carrying the linear term on just one branch.
+These rules follow by factoring \eqref{eq:9} with \(1/F_0\) and account for every orientation.
+At the root average over the \(\ell\) positions the sums
+\begin{equation}\tag{39}\label{eq:39}
+  b_y Q_y(F,H)+ Q_y(F_b,H)+ Q_y(F,H_b)
+\end{equation}
+with the two branches appropriate to that position. The subscript \(b\) denotes the linear value.
+
+Here are bounds on the messages used in \eqref{eq:39}. Scalars are bounded by 2 and linear coefficient sums by \(2\ell\) for \emph{completed inserted subtrees} entered at a center point, by the traversal rule.
+At terminal or center positions these bounds increase by at most a fixed factor \(O(1/q+1/c)\), since there the leading flag is not averaged.
+For any such message vector \(U\), write \(d_{ia}\) for the absolute change of its scalar or the sum of absolute changes of its linear coefficients at \(a\).
+On count success,
+\begin{equation}\tag{40}\label{eq:40}
+  \max_i\sum_a d_{ia}\le X^{40},\qquad
+      \max_a\sum_i\mathbb E_i' d_{ia}\le X^{40}.
+\end{equation}
+We prove both bounds by telescoping down the tree. For the second, fix the entry and distinguish the first changed test along a traversal, as in \eqref{eq:20}.
+A center step tests membership of an actual matched triple including its identity.
+It may be summed at an attachment using \eqref{eq:11}.
+Sum the rest against the new outputs before taking that rate.
+A free test uses \eqref{eq:11} directly.
+The linear coefficient sum costs an additional factor \(\ell\).
+
+For the first bound fix one of the constantly many changed free points or changed matched triples, and root the count there, summing back to the original entry, which is now unrestricted.
+More explicitly the branch is a tree of inserted triples and centers, with one boundary position.
+Each inserted triple on the reversed route still has two outgoing positions and \(2D\) ordered choices with their status factors.
+Each matched triple entered from a new position still has two orders.
+The boundary position originally untested may be left unrestricted, costing at most one inverse status factor.
+The distinguished root loses at most one more status factor and a fixed center has at most six orders.
+For mixed old and new factors in this reversal, use the union of the two free sets and both matchings, counting a common center only once.
+Its extra attachment or free mass is on constantly many vertices, hence the upper step factors still have relative error \(O_H(D^{-1/20}+\lambda)\) by the pair bound.
+The leading center step of a branch, if reversed from below, simply leaves its former entry as one of the two ordered points, with no incident inserted subtree there.
+Thus no extra power of a status factor per step is incurred.
+The number of possible distinguished positions, choice of linear leaf and orders at the boundary fit \(X^{40}\).
+This proves \eqref{eq:40}, including a single terminal or leading center step.
+It also proves \(\sum_e|\delta_i\bar a_{ye}|\le X^{60}\lambda\) for the unrestricted rooted coefficients, by applying the maximum pair entry in the first \(Q_y\) to \eqref{eq:40}.
+
+For clarity, expand the change of each product in \eqref{eq:39} with \(b\) fixed. Each first-order term is a changed message at \(a\) multiplied by an entry of
+\[
+  Y_{ya}=(2D)^{-1}\sum_{(y,a,u)} H_u,
+\]
+possibly multiplied by \(b_y\), or with \(H\) replaced by \(H_b\), and with the two roles interchanged as necessary.
+The changed message is scalar or linear, and the other factor carries at most one linear value.
+Include the scalar-only \(Y\)'s as a separate deterministic-input case.
+Absolute coefficient entries and row sums are bounded by \(X^{10}\lambda,X^{10}\).
+The change of \(H\) in this matrix obeys \eqref{eq:38} with \(X^{200}\) in place of \(X^{120}\) and \(X^{60}\) in place of \(X^{20}\).
+Take \(T_{yau}\) equal to the ordered triple multiplicity divided by \(2D\), and bound the coordinate cost by \(\sum_u D_{au}d_{iu}\).
+Use \eqref{eq:40} and Cauchy--Schwarz with weights \(d_{iu}\).
+The product of two changed messages costs at most \(\sum_{a,u}D_{au} d_{ia}d'_{iu}\) times the column sup bound when linear.
+Its summed squares are at most \(X^{400}\lambda^2\) times the squared sup bound, by \eqref{eq:40}, Cauchy--Schwarz and \(\sum D_{au}^2\le X^{180}\lambda^2\) (each \(d'_{iu}\) is also bounded).
+The leading terms cost at most \(X^{60}\|GY\|_2\) in gradient norm by \eqref{eq:40}, with an extra column sup bound only if the changed factor carries that column.
+This proves the counterparts of \eqref{eq:37}--\eqref{eq:38} for all the terms of \eqref{eq:39}.
+
+\subsubsection{Estimating the differentiated rows}\label{app:6.2}
+
+For any of the above \(Y\)'s and a deterministic Hilbert column \(b\) of maximum norm \(b_*\),
+\begin{equation}\tag{41}\label{eq:41}
+  [\,\|GY(b)\|_2\,]_{8m}\le X^{800}\sqrt m\,\lambda b_*.
+\end{equation}
+Scalar-only matrices use \(b_*=1\). Indeed every \(Y_y\) has row Euclidean norm at most \(X^{12}\sqrt\lambda b_*\) by its entry and row-sum bounds.
+For the mean, the product of the expectations costs \(X^{32}\Lambda\sqrt\lambda b_*\).
+For the covariances sum \eqref{eq:1}, \eqref{eq:19} with \eqref{eq:32} and the row change bounds \eqref{eq:38}, \eqref{eq:40}, costing at most \(X^{400}\lambda b_*\).
+The part changing \(G\) in the gradient costs at most \(X^{300}\lambda b_*\) by \eqref{eq:32} and the row Euclidean norms also after a replacement.
+Changing the matrix costs at most \(X^{200}\lambda b_*\) by \eqref{eq:38} and its freezing version.
+Use \eqref{eq:2}.
+This proves \eqref{eq:41}, hence \eqref{eq:36} for fixed \(b\).
+
+For \(Y(z)\) the same mean proof uses row changes in \(5m\)-norm at most
+\[
+  X^{1500}(\lambda+\sqrt\lambda\,l).
+\]
+The operator change uses \eqref{eq:38}, \eqref{eq:40}, and a change of the input uses the row Euclidean bound times \(\max|\delta_i z|\) from \eqref{eq:27}.
+Thus the mean is bounded by \(X^{1900}\sqrt m\,\lambda\), since \(l\le2\epsilon\).
+In the gradient first change \(z\) in the original operator \(GY\).
+Its squared-sum norm is bounded by
+\[
+  q^{-1}\|GY(S_0)\|_{\mathrm{HS}}\,\|S_0\nabla d_j\|.
+\]
+Here \(GY(S_0)\) collects the Hilbert coordinates of \eqref{eq:41}, so its indicated norm is precisely the Euclidean norm there.
+Equations \eqref{eq:23}, \eqref{eq:27}, \eqref{eq:41} bound this part at \(4m\) by \(X^{1900}\sqrt{ml}\,\lambda\).
+Then change \(G,Y\) with the new input, using the preceding deterministic change majorants with \(\max|z^i|\) of \(10m\)-norm at most one.
+Apply \eqref{eq:2} to get \([\,\|GY(z)\|_2\,]_{4m}\le X^{2500}\sqrt m\,\lambda\).
+This argument also works with a factor \(z_y\) outside the triple sum, since it is a linear input coefficient in row \(y\).
+When the changed factor in \eqref{eq:39} carries \(z\), use scalar \eqref{eq:41} and the bounded input moment.
+This proves \eqref{eq:36} for \(z\) with the stated slack.
+
+For the product with \(S_0\) we need the mean of the unrestricted matrix itself. At freezing the absolute row sum of the \emph{expected} malformed contribution is at most \(X^{100}\Lambda\).
+The coincidence count in the proof of \eqref{eq:35} has mean \(O_H(\mu)\), and every other exclusion there has that bound after normalization up to the displayed factors.
+Hence \(\|\mathbb E\bar C_y\|_1\le X^{110}\Lambda\), also true in selection.
+The product of expectations costs \(X^{150}\Lambda^2\sqrt l\), and \(\Lambda^2\le\lambda\).
+The row change in \(\bar C_y S_0\) is at most \(X^{240}\lambda\sqrt l\) in \(5m\)-norm, by the last rooted change estimate following \eqref{eq:40} or \eqref{eq:20}.
+Equations \eqref{eq:1}, \eqref{eq:19}, \eqref{eq:32} bound the covariance contribution by \(X^{500}\lambda\sqrt l\).
+For the gradient, changing \(\bar C\) first uses \eqref{eq:36} with \(b=S_0\).
+Changing \(G\) against the new \(\bar C S_0\) costs at most \(X^{700}\sqrt\lambda\,\epsilon\sqrt l\) at \(3m\) by \eqref{eq:32}, \eqref{eq:33}, \eqref{eq:35} and the individual changes.
+Applying \eqref{eq:2} gives
+\begin{equation}\tag{42}\label{eq:42}
+  [\,\|G\bar C S_0\|_2\,]_{3m}
+      \le X^{3000}m\,\lambda\sqrt l
+      \le X^{3000}\sqrt m\,\lambda.
+\end{equation}
+The factor \(\sqrt{ml}\) in the last comparison is essential.
+
+For \(G\bar C z\), the mean is bounded by \(X^{6000}m\lambda\) by \eqref{eq:1}, \eqref{eq:19}, \eqref{eq:32}, \eqref{eq:34}, \eqref{eq:35}, using \(\Lambda\epsilon\le m\lambda\).
+In its gradient change \(z\) first at cost at most \(q^{-1}\|G\bar C S_0\|_2\|S_0\nabla d_j\|\), of \(m\)-norm at most \(X^{4100}\sqrt m\,\lambda\) by \eqref{eq:42}.
+Next change \(\bar C\) against \(z^i\).
+Use \eqref{eq:36} for \(z\).
+The extra mixed part costs at most \(X^{1600}\sqrt\lambda\,l\) in \(m\)-norm.
+Indeed the absolute row changes of \(\bar B\) have maximum \(X^{220}\lambda\) and summed rates at most \(X^{220}\) by \eqref{eq:20} or the rooted \eqref{eq:40} argument, which applies to full coefficient sums.
+Multiply their \(G\)-weighted squared-sum bound by the individual change bound on \(z\).
+Finally changing \(G\) costs at most \(X^{5500}\sqrt\lambda\,\epsilon\) by \eqref{eq:32} and the estimate following \eqref{eq:35}.
+Apply \eqref{eq:2} and restore \(C\) by \eqref{eq:35}.
+This proves the \(G F_j\) assertion upon including the \(G k_j^*\) estimate above.
+
+For \(G r\) use \(\bar C\mathbf{1}/\ell\) in place of \(r\). This agrees exactly in selection since real ordinary sets have size \(\ell\) and singleton weights do not change.
+At freezing the error costs at most \(X^{110}m\lambda\) by \eqref{eq:35} and the artificial singleton mass, as the deterministic matrix has row sum \(\ell\).
+For the product of \(G\) with this approximant the mean uses \eqref{eq:1}, \eqref{eq:19}, \eqref{eq:32} and the \(X^{220}\lambda\) individual row changes, plus the product of expectations bounded by \(X^{150}\Lambda^2\).
+Use \eqref{eq:36} at \(b=\mathbf{1}\) for its change against \(G\), and \eqref{eq:32} with the \(r\) bound and \eqref{eq:35} for the change in \(G\).
+These cost at most \(X^{2300}\sqrt m\,\lambda\) in gradient norm.
+Equation~\eqref{eq:2} proves the remaining assertion of \eqref{eq:31}, completing the proof of Lemma~\ref{lem:rows}. \hfill\(\square\)
+
+\subsection{Corrected degrees}\label{app:7}
+
+We now combine the successive potentials. The final correction acts on the diagonal part of each row.
+The row products from Lemma~\ref{lem:rows} control the effect of this correction on the other coordinates.
+
+Impose the estimates in \eqref{eq:27}, \eqref{eq:31} on the scalar coordinates used below, including \(|d_{Jy}|\le D^{-9}\), at \(e^2\) times their bounds.
+In particular all these tests are on local polynomials or local functions of the trials.
+A zero bound needs no test. Put
+\[
+  \begin{gathered}
+   Z=\sum_{j=0}^{J-1}z_j,\quad
+   k_e'=\sum_{j=0}^{J-1}k_{je},\quad F=\sum_{j=0}^{J-1}F_j,\\
+   v_y=(r_y+F_y)/(1+r_y).
+  \end{gathered}
+\]
+Give every available label of nonempty ordinary part weight
+\begin{equation}\tag{43}\label{eq:43}
+  l_e\,(1+Z(E)-k_e'-v(E)).
+\end{equation}
+Its relative change is at most \(X^{10000}R\sqrt{m\lambda}\le X^{-9000}\) by \eqref{eq:18}, so weights remain nonnegative.
+At a surviving root its degree minus one is exactly \(PZ-Lv\) in that coordinate by \(B=\mathrm{Id}+\operatorname{diag}(r)+L\) and \eqref{eq:26}.
+Replacing \(v\) by \(r+F\) costs at most \(X^{10100}m\lambda\), since \(L\) has bounded row sums up to \(X^{10}\).
+By \eqref{eq:31}, \eqref{eq:26}, \eqref{eq:17},
+\[
+  Lr=A d_0/q+O(X^{9100} E_*),\qquad
+   LF_j=A d_{j+1}/q+O(X^{9100} E_*).
+\]
+For the second identity use \(G F_j\), the last product in \eqref{eq:31}, and the absolute row bound of \(D_0\) times \(\max |z_j|\).
+In \(PZ\), \(PT=A-h_R(P)A\).
+The sum in each definition is taken with positive signs.
+More explicitly,
+\begin{equation}\tag{44}\label{eq:44}
+  PZ-\frac{A}{q}\left(d_0+\sum_{j=0}^{J-1}d_{j+1}\right)
+      =-\frac{Ad_J}{q}-\frac1q\sum_{j=0}^{J-1}h_R(P)A d_j.
+\end{equation}
+Combining \eqref{eq:27}, \eqref{eq:29} and \eqref{eq:44} proves the one-step bound
+\begin{equation}\tag{45}\label{eq:45}
+  |\text{degree}-1|
+      \le X^{11000}\left(\frac{\sqrt{m\lambda}}R+m\lambda+
+      \lambda^{3/4}\right)+D^{-8}.
+\end{equation}
+Indeed \(\sqrt{\lambda l}\le\lambda^{3/4}+R\lambda\). This proof does not assume any independence between a corrected potential and the available labels.
+
+\subsection{Selection to the limiting density}\label{app:8}
+
+We apply the one-step bound~\eqref{eq:45} until the target density is reached. The pair weights needed as inputs to that bound will be controlled by the larger prescribed sets of Section~\ref{app:4.1}.
+
+Use \(p_*=D^{-b_t} X^{B_0}\) for now. Put
+\begin{equation}\tag{46}\label{eq:46}
+  \begin{aligned}
+   &\theta=1/(8K),\quad u=1-\theta,\quad p_i=u^i,\quad
+   n=\min\{i:p_i\le p_*\},\\
+   &\beta_i=p_i/4+X^{-10},\quad Q_i=1-\theta\beta_i,\quad H_i'=\prod_{j<i}Q_j,\\
+   &R(p)=\lceil D^{1/3}X^{-A_0}p\rceil+\lceil X^2\rceil,\\
+   &m(p)=\lceil R(p) X^6\rceil,\qquad e(p)=p_*X^{-30}/p.
+  \end{aligned}
+\end{equation}
+For large \(D,\ K\le X,\ n\le X^3,\ up_*<p_n\le p_*\), and
+\(H_i'\ge1-\theta\sum_{j<n}\beta_j>2/3\). Use \(p=1\) at freezing and \(p=p_i\) in selection. Divide \eqref{eq:43} by \(1+e(p)\), discard surviving singletons and supplement afresh at the next step. We verify that center loads allow this schedule and that \eqref{eq:45} is at most \(e(p)\) at all steps.
+
+\subsubsection{Pin transitions}\label{app:8.1}
+
+Store the precise positions and identities of any nonempty closed set. Each pin test at step \(i\) sums old weights in that family requiring survival of all \emph{unpinned} ordinary and center indices.
+Write \(W\) for its input mass and \(W^+\) for the maximum, over further vertices, of the total weight in the family also testing that vertex.
+For a fully pinned family use \(W^+=0\).
+By \eqref{eq:7} the mean is at most
+\((u^{\ell-u'}Q_i^{t-v}+O(K^4\lambda_i))W\), where \(u'\) is the number of ordinary pins and \(\lambda_i\) bounds all pair weights. The costs per flag have sum at most \(KW\), maximum \(W^+\), so \eqref{eq:11}, \eqref{eq:2} give upper deviation \(O(\sqrt{m K^3 W W^+})\) at the standard test threshold. A surviving real label has multiplier at most
+\((1+X^{-8})u^{1-\ell}Q_i^{-t}\) by \eqref{eq:7}, \eqref{eq:43} provided \eqref{eq:18} holds. Use \(2\sqrt{ab}\le X^{-6}a+X^6 b\). At the next step the family weight is at most
+\begin{equation}\tag{47}\label{eq:47}
+  (1+X^{-5})u^{1-u'}Q_i^{-v} W+X^{15}m_i W^+,\qquad m_i=m(p_i).
+\end{equation}
+All inverse survival products are bounded by \(8/7\) before errors. For \(W^+\) there are at most \(K\) positions of the additional vertex.
+For each, branch over the closure of this pin with at most \(9\mu\) choices per forced identity.
+Indeed two determined nodes give at most nine pairs of actual points and at most \(\mu\) completing triples, with the other center forced if needed.
+The weight is bounded by the sum of the resulting families, all of level \(h+1\) by \eqref{eq:13}.
+The number of new forced positions \emph{across a whole chain} ending at level \(h\) is at most \(2h+1\) by nesting.
+Repeated branching does not contribute \(K\) powers per transition.
+No ordering of an entire unpinned part of the path is branched over in this recurrence.
+
+Take \(\lambda_i\) to be the maximum of \(1/D\) and the real weight through any two distinct nodes in the current system.
+Supplementation adds no pairs.
+For any successful prefix \eqref{eq:14}, \eqref{eq:47} imply
+\begin{equation}\tag{48}\label{eq:48}
+  \lambda_i\le
+   \max_{1\le h\le s} X^{200(h+1)}D^{-h}p_i^{-f(h)}
+      \max(1,D^{1/3}p_i)^{h-1}.
+\end{equation}
+To see this, assign the two nodes first in at most \(K^2\) positions and close them. Expand backwards to a source at level \(h\) with \(h-1\) transitions.
+The stationary \(Q_j\) factors cost at most \((H_i')^{-(2h+1)}\) and \((1+X^{-5})^n\le2\).
+Compare all stationary \(u\) factors with \(u^{-f(h)}\).
+A transition at step \(j\) to the lower level saves a factor \(u^{i-1-j}\) in subsequent steps, since \(f\) increases by at least one.
+These savings multiply, including at other transition steps where the omitted stationary multiplier could be replaced by its upper bound \(u^{-f(\text{current level})}\ge1\). Thus
+\(m_j u^{i-1-j}\le X^{10}\max(1,D^{1/3}p_i)\).
+There are at most \(X^{3(h-1)}\) schedules. The closure factors are at most \(K^{h+1}(9\mu)^{2h+1}\) including the initial pair.
+With \eqref{eq:14}, \eqref{eq:47}, and the number of source levels this fits \eqref{eq:48}.
+
+\subsubsection{Checking the exponents}\label{app:8.2}
+
+In the early range \(p\ge D^{-1/3}\), \eqref{eq:48} gives
+\begin{equation}\tag{49}\label{eq:49}
+  \lambda_i\le X^{1000}/(Dp).
+\end{equation}
+Indeed \(h=1\) suffices up to logs. Relative to \(D^{-1}p^{-1}\) each \(h\ge2\) term loses at least \(D^{-(h-1)+(f(h)-1)/3}\), maximizing at \(p=D^{-1/3}\) since \(f(h)\ge h\).
+We have \(f(2)=3\) and \(f(h)\le(3h+1)/2\) for \(h\ge3\).
+This gives at least \((h-1)/4\) powers of saving, absorbing \(X^{200(h+1)}\).
+Freezing obeys \eqref{eq:49}. Here
+\begin{equation}\tag{50}\label{eq:50}
+  m l\le X^{-50000},\qquad
+   p\big(\sqrt{m\lambda}/R +m\lambda+\lambda^{3/4}\big)
+      \le X^{60000}D^{-2/3}.
+\end{equation}
+For the first use \(m\le2RX^6\), \(R\le D^{1/3}p X^{-A_0}+3X^2\), giving \(mR^2\lambda\le O(X^{1006}(X^{-3A_0}+X^6D^{-2/3}))\) and \(m\sqrt\lambda\le O(X^{506}(D^{-1/6}+X^2D^{-1/3}))\).
+For the second the first summand uses \(R\ge D^{1/3}p X^{-A_0}\), the next \(R\le2D^{1/3}\) and the last \(p^{1/4}\le1\).
+These estimates verify the freezing hypotheses including \(R(1)\ge D^{3/10}\).
+
+In the late range \(up_*\le p\le D^{-1/3}\), \(R\le4X^2\), and
+\begin{equation}\tag{51}\label{eq:51}
+  p^2\lambda_i\le p_*^2 X^{-500000},\qquad
+      \lambda_i\le 2X^{-500000}.
+\end{equation}
+For \(h=1\) use \(X^{400}D^{-1}p\le X^{400}D^{-4/3}\). For \(h\ge2\) maximize \(p^{2-f(h)}\) at \(up_*\).
+Since \(u^{-K}\le8/7\) and \(h\ge b_t f(h)\), the ratio to \(p_*^2\) is at most \(2X^{200(h+1)-B_0 f(h)}\).
+This proves \eqref{eq:51}.
+Now \eqref{eq:18} and \eqref{eq:45} with bound \(e(p)\) follow immediately from \eqref{eq:50}, \eqref{eq:51} and \(p_*\ge D^{-2/3}X^{B_0}\).
+In both ranges \(X^{20}m_i\lambda_i\le X^{-100}\).
+
+\paragraph{Centers and deficiencies.}
+Center loads start below \(1/32\) by \eqref{eq:12}, \eqref{eq:43}. Applying \eqref{eq:47} to a specified center, with \(W^+\le\lambda_i\) directly, gives
+\[
+  V_i\le (3/2)(1+X^{-5})^i
+      (p_i/32+X^{15}\sum_{j<i} u^{i-1-j}m_j\lambda_j)<\beta_i.
+\]
+This and the pair estimates are proved by induction on successful prefixes. Initial counts give the first bounds, and expansion through successful steps bounds the next input before its trials are drawn.
+Ordinary degrees remain at most one.
+The maximum deficiency \(\eta_i\) before supplementing starts at most \(4e(1)\), since the artificial masses are \(O(K^2\mu/D)\).
+It satisfies
+\begin{equation}\tag{52}\label{eq:52}
+  \eta_{i+1}\le(1+X^{-8})\eta_i+2e(p_i),\qquad
+      \eta_i\le X^4 p_*X^{-30}/p_i.
+\end{equation}
+A surviving singleton has unchanged prospective weight and only the small relative change \eqref{eq:43}.
+Division and degree error cost at most \(2e(p_i)\).
+The last bound follows by summation using \(n\le X^3\), in particular every deficiency is \(o(1)\).
+
+\subsubsection{Local weights and simultaneous existence}\label{app:8.3}
+
+\begin{proof}[Proof of Proposition~\ref{prop:local}]
+Allow \(D^{20}\) additional first-layer tests per index within radius ten of it, of failure probability at most \(e^{-m(1)}\).
+After freezing succeeds, prescribe up to \(D^{20}\) nonnegative functions \(\tau\) per index on ordinary points within radius ten, possibly depending on the entire frozen outcome.
+Write \(S=\|\tau\|_1,\ w=\|\tau\|_\infty\).
+With \(s_i\) the mass still present and \(w_i\) that removed by ordinary singletons, impose
+\begin{equation}\tag{53}\label{eq:53}
+  s_{i+1}\le u s_i+X^3\sqrt{m_i w s_i},\qquad
+      w_i\le 4\eta_i s_i+4m_i w.
+\end{equation}
+The first follows from the exact marginal, \eqref{eq:11} and \eqref{eq:2}, with variance proxy \(O(K^2 w s_i)\).
+The second follows from \eqref{eq:4} on singleton marks with weighted mean at most \(2\theta\eta_i s_i\).
+Each failure has probability at most \(e^{-m_i}\), with zero masses immediate.
+Taking square roots in the first inequality by completing the square gives \(\sqrt{s_{i+1}}\le\sqrt u\sqrt{s_i}+X^3\sqrt{m_i w}\).
+Use \(1/(1-\sqrt u)\le16K\) and nonincreasing \(m_i\) to get \(s_i\le2p_i S+X^{10}m(1)w\) for large \(D\).
+Consequently, by \eqref{eq:52}, \eqref{eq:53},
+\begin{equation}\tag{54}\label{eq:54}
+  s_n+\sum_{i<n} w_i\le 3p_* S+X^{16}m(1) w.
+\end{equation}
+Indeed the singleton mean terms involving \(S\) cost at most \(8nX^{-26}p_* S\), and the rest fits the last term.
+
+At each step failure probabilities of the moment tests are at most \(e^{-2m}\) by Markov, and the count tests satisfy the stronger bound in Section~\ref{app:4.1}.
+Only the stated scalar tests, pin tests, local weight tests and additional first-layer tests are imposed.
+In particular there is no test of an operator with a nonlocal square root.
+Assign each test to its root or a first pinned position.
+An option lies within distance \(s+t+2\) of each of its indices.
+A fixed index lies on at most \(D^{O(K)}\) possible labelled options by the unrestricted traversal, each having at most \(2^K\) pin subsets.
+Nonempty pin tests therefore fit this same multiplicity.
+
+Input coefficients, probabilities and conditional means in a step are deterministic given its history.
+Raw trials can be placed on any one index of their edge.
+Isolation looks at intersecting edges, freezing depends on the fixed number \(H\) of layers and one thinning, and the polynomials have degree at most \(R+1\) with matrix steps of range \(O(K)\).
+Each iteration adds at most \(O(K(R+3))\) to the radius.
+Thus test support, and the support for the intermediate calculations with nested margins in Sections~\ref{app:4}--\ref{app:6}, has exactly the local size bound in Section~\ref{app:4.3}.
+The logarithm of the dependency degree plus two is \(O((J+3)K(R+3)X+HX)=o(m)\).
+This also bounds the log of the number of tests meeting a particular local availability or retention event.
+Lemma~\ref{lem:local} applies with \(z=e^{-m/2}\), first at freezing, then afresh at each step.
+There is no conditioning on success of other tests in any moment calculation.
+
+Keep the protected matching and all unused centers, including disabled ones. Replace the centers of each recorded real label by its inserted triples.
+Since both ordinary points and centers were removed upon use, the inserted matchings are compatible and cover every removed center point.
+The only losses are the final ordinary survivors and the ordinary singletons, so \eqref{eq:54} bounds \(\tau(U)\).
+\end{proof}
+
+\begin{proof}[Regular case of Theorem~\ref{thm:matching}]
+Taking \(\tau_v(x)=d(v,x)\) restricted to ordinary vertices gives \(S\le2D,\ w\le\mu\). Summing uses \(\sum_v\tau_v(U)=2D|U|\).
+Since \(m(1)\le 2D^{1/3}\) for sufficiently large \(D\), this proves the regular assertion.
+For \(t=\lceil X/\log X\rceil\),
+\begin{equation}\tag{55}\label{eq:55}
+  D^{2/3-b_t}\le X^{1/9}\le X.
+\end{equation}
+Thus the stated logarithmic power also covers the limiting exponent.
+\end{proof}
+
+\subsubsection{Removing padding}\label{app:8.4}
+
+\begin{proof}[Maximum-degree case of Theorem~\ref{thm:matching}]
+To see the marginal bound needed here, sample in each step conditionally on its own successes given the history.
+The inflation for any one local event just described is \(1+o(X^{-10})\) by Section~\ref{app:2}.
+Each original edge is accepted in freezing with probability \(O(1/D)\).
+For each real label in selection, its new weight, zero if unavailable, has conditional expectation at most \(u(1+O(X^{-8}))\) times the old weight by \eqref{eq:10}, \eqref{eq:43} and the inflation bound.
+This is at most \(1-\theta/2\) times the old weight.
+Its recording probability is at most \(2\theta\) times the old weight.
+For a particular original edge the initial total corrected weight of labels inserting it is \(O(1/D)\) by Section~\ref{app:4.1}.
+Summing the geometric series proves probability \(O(1/D)\) of membership in the final matching.
+The constants are independent of the number of layers in selection.
+
+For a system of maximum degree \(D\) take copies indexed by \((a,i)\), \(0\le a<3,\ i\in\mathbb Z/(2D+1)\).
+For a vertex \(x\) of deficiency \(b_x\) add
+\begin{equation}\tag{56}\label{eq:56}
+  \{x_{0,i},x_{1,i+j},x_{2,i+2j}\}\qquad(0\le j<b_x,\ \text{all }i).
+\end{equation}
+Each \(j\) covers each copy once, and a cross-part pair determines \(j\) and \(i\) since 2 is a unit.
+Old pairs lie within a copy.
+The completion is regular and preserves the pair bound.
+The expected number of vertices hit by padding divided by the number of copies is \(O(\sum b_x/D)\) by the marginal estimate.
+Take a realization no worse than this average for padding, remove padding, and take a best copy, using the deterministic global missed bound in the completion.
+This proves the irregular assertion.
+\end{proof}
+
+\subsection{Disjoint choices}\label{app:9}
+
+We prove Theorem~\ref{thm:choice}. A reserve of slots permits two protected triples to release a pair for a missed job.
+Repetitions change both the number of candidate witnesses and the number of times one witness can occur at a job.
+We keep these multiplicities in the counts below.
+
+Use \(b=b_t,\ \alpha=1-b_t\), \(r=D^\alpha X^{C_0}\). The same argument works with \(b=2/3,\alpha=1/3\) using \eqref{eq:55}.
+Throughout this section \(p_*\le D^{-b}X^{B_0+1}\).
+We have \(1/3\le\alpha\le2/5\), \(r^2=o(D)\).
+Trim each list to \(k\) entries.
+Call occurrences in these lists original.
+
+\subsubsection{Reserve and protection}\label{app:9.1}
+
+Independently reserve each slot at rate \(r/D\). We can impose simultaneously the following properties, writing \(h_0=\lceil X^2\rceil\).
+
+\begin{enumerate}[label=\arabic*.,leftmargin=1.8em]
+\item At a job at most \(8r\) entries meet the reserve and at most \(h_0\) are wholly reserved.
+\item At a slot at most \(8r\) occurrences have reserved partner.
+\item At every slot \(x\) of original degree at least \(D/2\), at least \(r^2/(16Lh_0)\) incident jobs have a wholly reserved entry avoiding \(x\).
+\end{enumerate}
+
+For the first, group identical entries into weights at most \(L\). Distinct pairs in a job give independent indicators, with weighted means at most \(3r\) and \(2r^2/D=o(1)\) for meeting and lying in the reserve, respectively.
+Apply \eqref{eq:4}, with the factorial bound on distinct wholly reserved pairs at \(\lfloor h_0/L\rfloor\).
+For the second group by partner with weights at most \(\mu\), mean at most \(r\).
+
+For the third use at least \(D/(2L)\) distinct incident jobs. At each, at least \(k-L\ge D\) entries avoid \(x\).
+Fix a cut with at least \(D^2/(4L)\) crossing occurrences by averaging fair cuts.
+Expose the left reserve.
+At least \(Dr/(8L)\) crossing entries have reserved left endpoint except with probability at most \(e^{-r/(32L)}\) by \eqref{eq:4} with weights at most \(D\).
+At each of fewer than \(2D^2\) relevant right endpoints the incoming count is at most \(8r\) except with probability \(e^{-3r/\mu}\) per endpoint by the same partner estimate.
+Given those successes the right trials remain independent and the wholly reserved count has mean at least \(r^2/(8L)\), weights at most \(8r\).
+Its lower bound \(r^2/(16L)\) fails with probability at most \(e^{-r/(512L)}\).
+Test this occurrence count with the unconditional sum of the failure probabilities.
+Property 1 permits division by \(h_0\).
+
+Each test fails with probability \(o(D^{-100})\) and has radius at most four in the graph joining all three points of each job-entry incidence, of degree at most \(4D\).
+At most four tests per index give dependency degree plus one at most \(4(5D)^8\).
+Apply Lemma~\ref{lem:local}.
+
+For each job \(f\) with a wholly reserved pair designate one, \(P_f\). Delete entries meeting the reserve, then trim to exactly \(D\) per job.
+Form triples of jobs and their two slots, keeping every nonreserved slot including isolated ones.
+The job-slot pair degrees are at most \(L\) and slot pair degrees at most \(\mu\).
+Complete by \eqref{eq:56}.
+No padding meets a job.
+In one fixed copy augment the index graph by the old job-entry adjacencies including reserved slots.
+Its maximum degree is at most \(6D\).
+At each nonreserved slot \(x\) in that copy fix
+\[
+  B=\lfloor r^2/(40Lh_0)\rfloor
+\]
+incident triples \(\mathcal B_x\), each padding or assigning a job with \(P_f\) defined. Low original degree supplies at least \(D/2\) padding.
+At higher degrees each deleted incidence can be charged to a distinct padding edge, so property 3 suffices.
+
+For a job \(a\) and trimmed pair \(\{x,y\}\) take candidate witnesses \(F\in\mathcal B_x,\ G\in\mathcal B_y\), disjoint, neither assigning \(a\).
+Require the reserved pairs of any real donors among them to be disjoint.
+Padding has no such pair.
+At least \(B^2/4\) candidates per entry remain.
+At most \(L+\mu\) first choices are excluded by \(a,y\).
+For each other first choice at most \(L+3\mu+16Lr\) second choices are forbidden.
+Indeed property 2 gives at most \(8r\) donor jobs using a given reserved slot and each can occur at most \(L\) times through \(y\).
+
+A candidate succeeds when both witnesses are protected. At a given job and entry the witnesses are then unique.
+A protected triple witnesses at most \(3L\) successful occurrences at a job since the distinct pairs are disjoint.
+Count successes with their entry multiplicity.
+The number \(Y_a\) of successes has expectation at least \(\rho^2 B^2/(4D)\) by the joint ratio in Section~\ref{app:3}.
+It has bounded one-change differences by \eqref{eq:11} for the first layer, and \(V_+(Y_a)=O(Y_a)\).
+Each lost success needs a change at its witnesses with bounded summed rate, and only boundedly many can be lost in one change. Put
+\[
+  k_0=\left\lfloor\frac{r^4}{D X^{10}}\right\rfloor,\qquad
+      B_1=\left\lceil\frac{r^3}{D} X^{50}\right\rceil.
+\]
+We may test \(Y_a\ge 2k_0\) with failure at most \(e^{-m(1)}\) by \eqref{eq:3}, since the mean dominates \(k_0\) and \(k_0/m(1)\to\infty\).
+Also at any nonreserved \(x\) require at most \(r^2/1000\) original occurrences with nonreserved partner \(y\) having a protected witness in \(\mathcal B_y\).
+Count raw marks with occurrence multiplicities.
+Each mark has coefficient at most \(3\mu\) by the partner bound on pairs, and mean total at most \(2\rho B=o(r^2)\).
+Equation~\eqref{eq:4} gives failure at most \(e^{-m(1)}\).
+A protected triple consequently witnesses at most \(3r^2/1000\) successes over all jobs.
+
+\subsubsection{Trimming heavy uses at one job}\label{app:9.2}
+
+For each job call a reserved slot heavy if it is in the designated pairs of more than \(B_1\) successes there.
+Discard successes involving any heavy slot.
+We prove that losing at least \(k_0\) at one job has probability at most \(e^{-m(1)}\).
+A tail bound for just one slot with exponent \(m(1)\) could give too large a maximum weight for \eqref{eq:54}.
+
+At a fixed job and reserved slot \(z\) there are at most \(16LDr B\) candidate witnesses using \(z\).
+Choose a designated endpoint at one of \(2D\) positions, one of \(8r\) donor jobs and one of \(B\) partner witnesses.
+A fixed endpoint and donor job determine at most \(L\) labelled triples.
+If \(k_0\) or more successes are lost, select a set of at most \(1+\lceil4k_0/B_1\rceil\) heavy slots whose union accounts for at least \(k_0\) successes.
+Indeed any \(\lceil4k_0/B_1\rceil\) heavy slots suffice if available, by the four-slot bound per success.
+Otherwise take all.
+Among the accounted successes greedily extract \(j=\lfloor k_0/(6L)\rfloor\) sharing no protected triple, since each of the two witnesses occurs at most \(3L\) times.
+They need \(2j\) distinct marks.
+The possible slots at this job number at most \(D^{10}\) by local distance.
+With \(h=1+\lceil4k_0/B_1\rceil\), a union bound gives probability at most
+\begin{equation}\tag{57}\label{eq:57}
+  (2D^{10})^h
+      \left(\frac{16L e h D r B}{j}(2\rho/D)^2\right)^j.
+\end{equation}
+Here \(k_0/B_1\to\infty,\ B_1\ge X^{50}\), so \(h\log(2D^{10})=o(j)\), and the parenthesis is \(O(r B/(D B_1))=O(X^{-52})\).
+This proves the test.
+All first-layer tests use radius at most ten, including the isolation blockers, with the allowed multiplicity.
+Apply Section~\ref{app:8} and after the freezing success keep any \(k_0\) undiscarded options at each job.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:choice}]
+The resources of an option are the two protected triples and up to four reserved slots. For each resource give job \(a\) weight equal to the number of its kept options using it.
+Index each protected triple at a point of it.
+At most \(3L\) uses per job and \(3r^2/1000\) in total concern one protected triple.
+A reserved slot has at most \(B_1\) uses per job and total at most \(8r\cdot3r^2/1000<r^3\), since each donor has at most one protected assignment.
+These functions are supported within radius ten, and are restricted to free jobs for \eqref{eq:54}.
+After matching remove padding and keep just the real assignments of this copy.
+Any job without an assignment is a hole missed by the matching, since padding meets no job.
+For each resource the number of kept options at holes using it is at most
+\begin{equation}\tag{58}\label{eq:58}
+  L_* = 3p_* r^3+ X^{16}m(1) B_1=o(k_0).
+\end{equation}
+The first ratio is \(O(X^{B_0+11-C_0})\) and the second \(O(X^{76-C_0}D^{1/3-\alpha})\).
+
+Choose independently and uniformly one option per hole. Forbid each specified pair of options of different holes sharing a resource.
+Each event has probability \(k_0^{-2}\), with dependency degree plus one at most \(12 k_0 L_*+1\).
+For large \(D\), \(4(12k_0 L_*+1)<k_0^2\), so Lemma~\ref{lem:local} supplies compatible choices.
+Move each real donor to its designated reserved pair, then give each hole its chosen pair.
+Slots with padding witnesses were already freed.
+Distinct selected protected triples are disjoint.
+They guarantee distinct freed slots.
+The donors were assigned and distinct from the holes.
+The reserved pairs are disjoint within and between switches, and retained assignments avoid the reserve.
+This proves the choice theorem.
+\end{proof}
+
+\paragraph{Author contributions and use of AI.}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{12}
+
+\bibitem{Erdos}
+P.~Erd\H{o}s,
+\emph{Problems and results in graph theory and combinatorial analysis},
+in \emph{Proc. Fifth British Combinatorial Conf.} (Aberdeen, 1975),
+Congressus Numerantium XV, Utilitas Math., Winnipeg, 1976, pp.~169--192.
+
+\bibitem{ERT}
+P.~Erd\H{o}s, A.~L.~Rubin and H.~Taylor,
+\emph{Choosability in graphs},
+in \emph{Proc. West Coast Conf. on Combinatorics, Graph Theory and Computing} (Humboldt State Univ., Arcata, CA, 1979),
+Congressus Numerantium XXVI, Utilitas Math., Winnipeg, 1980, pp.~125--157.
+
+\bibitem{Faber}
+V.~Faber,
+\emph{Linear hypergraph list edge coloring --- generalizations of the EFL conjecture to list coloring},
+preprint, \href{https://arxiv.org/abs/1701.03774}{arXiv:1701.03774} (2017).
+
+\bibitem{FH}
+V.~Faber and D.~G.~Harris,
+\emph{Edge-coloring linear hypergraphs with medium-sized edges},
+Random Structures Algorithms \textbf{55} (2019), no.~1, 153--159.
+
+\bibitem{Kahn92}
+J.~Kahn,
+\emph{Coloring nearly-disjoint hypergraphs with \(n+o(n)\) colors},
+J. Combin. Theory Ser. A \textbf{59} (1992), no.~1, 31--39.
+
+\bibitem{Kahn96}
+J.~Kahn,
+\emph{Asymptotically good list-colorings},
+J. Combin. Theory Ser. A \textbf{73} (1996), no.~1, 1--59.
+
+\bibitem{Kang-icbs}
+D.~Y.~Kang,
+\emph{A proof of the Erd\H{o}s--Faber--Lov\'asz conjecture},
+lecture at the International Congress of Basic Science (Beijing, July 2024).
+
+\bibitem{KKKMO}
+D.~Y.~Kang, T.~Kelly, D.~K\"uhn, A.~Methuku and D.~Osthus,
+\emph{A proof of the Erd\H{o}s--Faber--Lov\'asz conjecture},
+Ann. of Math. (2) \textbf{198} (2023), no.~2, 537--618.
+
+\bibitem{KKKMO-survey}
+D.~Y.~Kang, T.~Kelly, D.~K\"uhn, A.~Methuku and D.~Osthus,
+\emph{Graph and hypergraph colouring via nibble methods: A survey},
+in \emph{European Congress of Mathematics} (Portoro\v{z}, 2021),
+EMS Press, Berlin, 2023, pp.~771--819.
+
+\bibitem{KKKMO-plms}
+D.~Y.~Kang, T.~Kelly, D.~K\"uhn, A.~Methuku and D.~Osthus,
+\emph{Solution to a problem of Erd\H{o}s on the chromatic index of hypergraphs with bounded codegree},
+Proc. London Math. Soc. (3) \textbf{129} (2024), no.~6, e70011.
+
+\bibitem{PW}
+Q.~Peng and P.~Wu,
+\emph{Quantitative correspondence coloring of nearly disjoint graphs and linear hypergraphs},
+preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.25016112}{doi:10.5281/zenodo.25016112}.
+
+\bibitem{WP}
+P.~Wu and Q.~Peng,
+\emph{One-third-power list edge coloring, uniform hypergraph matchings, and higher-rank chromatic indices},
+preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.25122068}{doi:10.5281/zenodo.25122068}.
+
+\end{thebibliography}
+\end{document}
