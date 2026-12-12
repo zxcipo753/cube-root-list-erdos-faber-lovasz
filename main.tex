@@ -59,7 +59,7 @@ For lists the question is whether the same bound holds when the sets of names on
 Faber and Harris \cite{FH} proved that for fixed \(i\ge 3\) and \(\varepsilon>0\), an upper bound of
 \((1+\varepsilon)n/(i-1)\) holds when the edge sizes lie between \(i\) and \(C_{i,\varepsilon}\sqrt n\), for a suitable positive constant \(C_{i,\varepsilon}\).
 For every fixed \(\varepsilon>0\) and sufficiently large \(n\), Kang, Kelly, K\"uhn, Methuku and Osthus \cite[Theorem~1.3]{KKKMO-plms} proved that \(\Delta(H)\le (1-\varepsilon)n\) implies \(\chi'_\ell(H)\le n\); since linearity gives \(2d_H(v)\le n-1+d_G(v)\), this already settles exact list coloring when every edge has size at least three or when \(\Delta(G)\le (1-\varepsilon)n\).
-In a lecture \cite{Kang-icbs}, Kang also recorded an upper bound of the form \(\chi'_\ell(H)\le n+n^{1/2+o(1)}\) associated with the methods of \cite{KKKMO}.
+In lecture slides \cite{Kang-icbs}, Kang also recorded an upper bound of the form \(\chi'_\ell(H)\le n+n^{1/2+o(1)}\) associated with the methods of \cite{KKKMO}, without a standalone published proof.
 The upper size restriction matters for the stronger Faber--Harris estimate: in a projective plane all lines meet, and identical lists of size one less than the number of lines cannot suffice.
 A second constraint arises at a vertex incident with almost \(n\) edges of size two. The following bound passes below the square-root scale to an additive cube-root error and quantifies the effect of the graph degree deficit separately from the ranks of the larger edges.
 
@@ -108,7 +108,7 @@ Even in the absence of common names the following criterion (see Erd\H{o}s, Rubi
 Let a hypergraph on \(n\) vertices have \(m\) edges. Lists of size \(n\) suffice if \(m\le n\), or if \(m>n\) and there are \(m-n\) pairs of disjoint edges with no edge in two pairs.
 \end{proposition}
 
-There is a shorter independent proof at the square-root scale (matching the exponent noted in~\cite{Kang-icbs}) with the same explicit interpolation in the graph degree deficit.
+There is a shorter independent proof at the square-root scale (matching the exponent announced in~\cite{Kang-icbs}) with the same explicit interpolation in the graph degree deficit.
 
 \begin{theorem}[Square-root bound]\label{thm:short}
 For all sufficiently large \(n\), with \(H\) and \(G\) as in Theorem~\ref{thm:main}, put \(g_2=\sqrt n(\log n)^{10}\). Then
@@ -120,7 +120,7 @@ For all sufficiently large \(n\), with \(H\) and \(G\) as in Theorem~\ref{thm:ma
 
 \subsection*{Proof overview}
 
-Consider a star on a new vertex and the \(3^d\) points of an affine space over \(\mathbb F_3\).
+Consider a star on a new vertex and the \(3^d\) points of an affine space over \(\mathbb F_3\) with \(d\ge2\).
 Put a triple on each affine line.
 A proper coloring of the triples by direction removes exactly the same \((3^d-1)/2\) colors at every leaf.
 With common lists of size \(3^d+1\), each spoke still has one more choice than the average of its endpoint degrees in the star.
@@ -148,7 +148,8 @@ A bound on the total number missed would allow the misses to concentrate in one 
 Local control permits a greedy completion from the reserve.
 
 The short argument stops a random matching process when the surviving fraction is about \(D^{-1/2}\), up to logarithms, for a regular system of degree \(D\).
-To reach \(D^{-2/3}\) we use the staged long exchanges of Wu and Peng \cite{WP}.
+To reach \(D^{-2/3}\) we build on the staged long-exchange framework of Wu and Peng~\cite{WP}, where Theorem~\ref{thm:matching} is established for bounded-rank systems.
+The arbitrary-rank reduction, popular-palette flow, and whole-color reservation are new to the present paper, and Appendix~\ref{sec:appendix} gives a self-contained proof of the matching engine tailored with the augmented-index-graph local test interface (Proposition~\ref{prop:local}) needed for graph stars and the repeated-entry (\(L=7\)) counting details of Theorem~\ref{thm:choice}.
 A path of \(t\) matching triples can be replaced by \(2t+1\) triples.
 Correcting degrees along the incidence directions and tracking the weights of partially prescribed paths allow \(t\) to grow.
 The resulting local error is of order \(D^{1/3}\) up to logarithms.
@@ -516,7 +517,7 @@ The following proof gives these tests even when some of the degrees are very sma
 \subsection{One independent layer and its concentration}\label{sec:C.1}
 
 \begin{lemma}[One layer]\label{lem:onelayer}
-Use sets of at most \(B+1\) indices with nonnegative weights \(w\), index sums at most 3 and sums at any two distinct indices at most \(C/n\) for a fixed \(C\).
+Use nonempty sets of at most \(B+1\) indices with nonnegative weights \(w\), index sums at most 3 and sums at any two distinct indices at most \(C/n\) for a fixed \(C\).
 Take \(\theta=1/(100(B+1))\).
 Mark sets independently at rate \(2\theta w\), keeping isolated marks with a separate coin of probability \(1/(2P)\), where \(P\) is the probability of no other intersecting mark.
 Here \(P\ge1-6\theta(B+1)>1/2\).
@@ -766,7 +767,7 @@ In particular, for \(y=1\),
   \sum_u W_u(S)\le d_v s-M'+10^{-12}(AT+M')
       +0.60a_v n+O(nh).
 \end{equation}
-If \(s\ge 0.9k\), the \(a_v n\) term is covered by \(0.8a_v s\). Otherwise \(T>0.1k\), and that term is at most \(6\cdot 10^{-18}AT\).
+If \(s\ge 0.9k\), the \(a_v n\) term is covered by \(0.8a_v s\). Otherwise \(T>0.1k\), and since \(k/n\to1\) that term is at most \(7\cdot 10^{-18}AT\) for sufficiently large \(n\).
 The \(O(nh)\) term is covered by increasing \(C_0\) because \(s>k/20\).
 Thus \eqref{eq:D5} follows immediately if \(M'\ge 10^{-8}AT\).
 The other case requires a positive lower bound on the adjustment allowed by the intervals.
@@ -806,7 +807,7 @@ By \eqref{eq:D7} and \(\sum x_u\ge A-a_v\), the subtraction in \eqref{eq:D5} is 
 \[
   \frac{\eta}{100}\bigl(0.99 AT-0.60a_v n-O(nh)\bigr).
 \]
-This and \eqref{eq:D8} prove \eqref{eq:D5}, since even \(0.61a_v n\) is absorbed for \(s\ge0.9k\), and otherwise \(a_v n\le 10^{-17} AT\).
+This and \eqref{eq:D8} prove \eqref{eq:D5}, since even \(0.61a_v n\) is absorbed for \(s\ge0.9k\), and otherwise \(a_v n\le 1.1\cdot 10^{-17} AT\) for sufficiently large \(n\) using \(k/n\to1\).
 This completes \eqref{eq:D2}.
 \end{proof}
 
@@ -965,7 +966,7 @@ Give the other \(n-1\) lines distinct listed colors.
 Each of the \(q+1\) points is now incident to \(q\) colored lines.
 Process the inserted edges in descending size.
 A job of size \(s\) has at most \(s q\) old-line neighbors and at most
-\(s(q/(s-1)-1)\) preceding new neighbors by the local pair budget. Their sum is less than \(n\). Indeed the function \(s(q-1)+q+q/(s-1)\) is convex for \(s>1\), and at \(2,q+1\) it is \(4q-2,q(q+1)\), respectively, both below \(n\). Greedy choices suffice, with arbitrary lists on all the edges. (Alternatively, each of the inserted edges can be greedily paired with a distinct disjoint surviving line, giving another proof via Proposition~\ref{prop:pairs}.)
+\(s(q/(s-1)-1)\) preceding new neighbors by the local pair budget. Their sum is less than \(n\). Indeed the function \(s(q-1)+q+q/(s-1)\) is convex for \(s>1\), and at \(2,q+1\) it is \(4q-2,q(q+1)\), respectively, both below \(n\). Greedy choices suffice, with arbitrary lists on all the edges. (Alternatively, if \(r\ge1\) edges are inserted, any inserted edge of size \(s\le q\) avoids \(q(q+1-s)\) surviving lines while linearity gives \(r-1\le\binom{q+1}{2}-\binom{s}{2}\le q(q+1-s)\), so any \(r-1\) inserted edges can be greedily paired with distinct disjoint surviving lines---with no pairing needed when \(r=1\)---giving another proof via Proposition~\ref{prop:pairs}.)
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:exact}\ref{case:large} (one large edge)]
@@ -1053,7 +1054,7 @@ The color subset used by the upper family has the same concentration bounds sinc
 In Section~\ref{sec:B.5} the initial count is \(n-L\), which for large \(n\) still gives at least \(n\exp(-8M)/2\) surviving names with the same tail estimate (use downward deviation \(n/4\) on the rescaled process).
 For \(|f|\le\sqrt B\), the lower bound on \(l_f\) is now \(n-L-|f|n/(B-1)\), which still gives \eqref{eq:C5} by the strict margin there.
 
-All subsequent uses of the graph list size through Section~\ref{sec:D} require only \(k'/n\to1\), as the cut cardinalities and row sums are computed with \(k'\).
+All subsequent uses of the graph list size through Section~\ref{sec:D} require only \(k'/n\to1\), as the cut cardinalities, row sums, and the asymptotic bounds \(0.60a_vn\le7\cdot10^{-18}AT\) and \(a_vn\le1.1\cdot10^{-17}AT\) for \(T>0.1k'\) all hold whenever \(k'/n\to1\).
 The inequality in Section~\ref{sec:E.1} holds because \(D\le n-100g+O(h)\) while \(k'\ge n-2g\).
 The same reserve and missed-set bounds finish the graph.
 Thus the stated exact case follows.
@@ -1168,8 +1169,8 @@ The concentration inequalities, uniform high-moment bounds, path counts for arbi
 \appendix
 \section{Local matchings in triple systems and disjoint choices}\label{sec:appendix}
 
-We reset the notation throughout this appendix. The staged long-exchange framework is due to Wu and Peng \cite{WP} (2026).
-We give the construction and its proof in full, with the local missed-set estimate~\eqref{eq:54} on an augmented index graph and the counting details for entries repeated up to \(L=7\) times.
+We reset the notation throughout this appendix. The staged long-exchange matching construction and Theorem~\ref{thm:matching} originate in Wu and Peng \cite{WP} (2026), which treats bounded-rank hypergraphs.
+For complete self-containment and to make explicit the extensions used here, we include the full proof equipped with the augmented-index-graph local missed-set interface of Proposition~\ref{prop:local} and~\eqref{eq:54} (allowing one auxiliary index per graph star in Section~\ref{sec:E.1}) together with the repeated-entry (\(L=7\)) counting details of Theorem~\ref{thm:choice} in Section~\ref{app:9}.
 The proof of the main theorem uses the local matching conclusion.
 The disjoint-choice theorem gives a second completion in which entries need not arise from shared color names.
 The elementary estimates in Section~\ref{app:2} are also used independently in the main text.
@@ -1360,7 +1361,7 @@ Dividing yields
 \end{proof}
 
 \begin{corollary}\label{cor:rankone}
-For \(S=\sum Z_i v_i v_i^T\) with independent indicators, \(\|v_i\|^2\le h\), one has
+For \(S=\sum Z_i v_i v_i^T\) supported on a fixed \(n\)-dimensional subspace with independent indicators, \(\|v_i\|^2\le h\), and integer \(a\ge2\) satisfying \(\log(2n)\le a\), one has
 \begin{equation}\tag{6}\label{eq:6}
   [S]_a\le C(\|\mathbb E S\|+a h).
 \end{equation}
@@ -1980,6 +1981,7 @@ In freezing construct \(\bar B_y b\) as follows, for scalar or Hilbert columns \
 Grow from each possible leaf position with the root untested.
 Use weight \(1/F_0\), test every other leaf, require the centers in \(M_0\), and drop \emph{all} distinctness tests.
 Multiply by the sum of \(b\) on the leaf positions with repetitions.
+More formally, let \(\bar a_{ye}\) denote the resulting weight of an unrestricted rooted labelled construction \(e\) rooted at \(y\) (keeping the root position distinct from any repeated occurrence of \(y\) at another leaf position), so that \(\bar B_y b=\sum_e \bar a_{ye} b(E(e))\) where \(b(E(e))\) sums \(b\) over the leaf positions of \(e\) with multiplicity.
 Ignore the artificial singleton.
 With \(\bar C=\bar B-P\),
 \begin{equation}\tag{35}\label{eq:35}
@@ -2076,7 +2078,7 @@ The leading center step of a branch, if reversed from below, simply leaves its f
 Thus no extra power of a status factor per step is incurred.
 The number of possible distinguished positions, choice of linear leaf and orders at the boundary fit \(X^{40}\).
 This proves \eqref{eq:40}, including a single terminal or leading center step.
-It also proves \(\sum_e|\delta_i\bar a_{ye}|\le X^{60}\lambda\) for the unrestricted rooted coefficients, by applying the maximum pair entry in the first \(Q_y\) to \eqref{eq:40}.
+It also proves \(\sum_e|\delta_i\bar a_{ye}|\le X^{60}\lambda\) for the unrestricted rooted coefficients \(\bar a_{ye}\) (taking absolute differences per rooted labelled construction \(e\) before aggregating equal leaf identities), by applying the maximum pair entry in the first \(Q_y\) to \eqref{eq:40}.
 
 For clarity, expand the change of each product in \eqref{eq:39} with \(b\) fixed. Each first-order term is a changed message at \(a\) multiplied by an entry of
 \[
@@ -2557,7 +2559,7 @@ J. Combin. Theory Ser. A \textbf{73} (1996), no.~1, 1--59.
 \bibitem{Kang-icbs}
 D.~Y.~Kang,
 \emph{A proof of the Erd\H{o}s--Faber--Lov\'asz conjecture},
-lecture at the International Congress of Basic Science (Beijing, July 2024).
+lecture slides (slides~28--29), International Congress of Basic Science (Beijing, July~19, 2024).
 
 \bibitem{KKKMO}
 D.~Y.~Kang, T.~Kelly, D.~K\"uhn, A.~Methuku and D.~Osthus,

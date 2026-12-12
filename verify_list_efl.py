@@ -1144,7 +1144,7 @@ def main():
     pins()
     print("Centered correction outcomes", correction(Q(0)) + correction(Q(1, 5)))
     reserve_tests()
-    check(len(rejected) >= 15, "too few semantic controls")
+    check(len(rejected) == 35, "semantic control count")
     print("Semantic controls rejected", len(rejected))
     print("PASS")
 
